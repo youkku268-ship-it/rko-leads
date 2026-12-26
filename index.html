@@ -14,6 +14,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
+html{scroll-behavior:smooth}
 body{
   background:
     radial-gradient(900px 500px at 78% -10%, rgba(59,130,246,.20), transparent 60%),
@@ -22,7 +23,9 @@ body{
   color:var(--txt);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
+  animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both;
 }
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- верхняя панель ---------- */
 .topbar{
@@ -30,6 +33,11 @@ body{
   padding:0 32px; border-bottom:1px solid rgba(96,165,250,.14);
   background:rgba(7,11,20,.85); backdrop-filter:blur(10px);
   position:sticky; top:0; z-index:20;
+  transition:background .3s, box-shadow .3s;
+}
+.topbar.scrolled{
+  background:rgba(7,11,20,.94);
+  box-shadow:0 8px 30px rgba(2,6,20,.55);
 }
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
 .brand .dot{
@@ -42,6 +50,7 @@ body{
 .tabs a{
   padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--muted);
   cursor:pointer;text-decoration:none;border:1px solid transparent;user-select:none;
+  transition:color .18s, background .18s, border-color .18s;
 }
 .tabs a:hover{color:var(--txt);background:rgba(96,165,250,.08)}
 .tabs a.on{
@@ -52,8 +61,10 @@ body{
 button.ghost{
   padding:9px 14px;border-radius:10px;border:1px solid var(--line2);
   background:rgba(15,26,44,.8);color:var(--txt);font-size:13px;cursor:pointer;
+  transition:border-color .2s, color .2s, background .2s, transform .12s;
 }
 button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
+button.ghost:active{transform:translateY(1px)}
 
 /* ---------- контейнер ---------- */
 .container{max-width:1300px;margin:0 auto;padding:26px 24px 80px}
@@ -70,19 +81,14 @@ button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
   position:absolute;inset:-1px;pointer-events:none;
   background:radial-gradient(520px 260px at 78% 20%, rgba(59,130,246,.28), transparent 65%);
 }
-.eyebrow{
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent2);font-weight:800;
-}
-.hero h1{
-  margin:12px 0 26px;font-size:46px;line-height:1.04;
-  font-weight:800;letter-spacing:-.02em;max-width:520px;position:relative;z-index:2;
-}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+.hero h1{margin:12px 0 26px;font-size:46px;line-height:1.04;font-weight:800;letter-spacing:-.02em;max-width:520px;position:relative;z-index:2}
 .hero-search{display:flex;gap:10px;max-width:620px;position:relative;z-index:2}
 .hero-search input{
   flex:1;padding:16px 20px;font-size:15px;border-radius:13px;
   border:1px solid var(--line2);background:rgba(5,10,20,.8);
   color:var(--txt);outline:none;
+  transition:border-color .2s, box-shadow .2s;
 }
 .hero-search input::placeholder{color:#5d6c87}
 .hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
@@ -91,42 +97,33 @@ button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
   font-size:15px;font-weight:700;color:#fff;
   background:linear-gradient(180deg,#4b8dfa,#2563eb);
   box-shadow:0 8px 24px rgba(37,99,235,.35);
+  transition:filter .2s, transform .15s, box-shadow .2s;
 }
 .primary:hover{filter:brightness(1.08)}
-.check{
-  display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;
-  color:var(--muted);cursor:pointer;position:relative;z-index:2;
-}
+.primary:active{transform:translateY(1px) scale(.995)}
+.check{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;color:var(--muted);cursor:pointer;position:relative;z-index:2}
 .check input{width:16px;height:16px;accent-color:var(--accent)}
-.hero-foot{
-  margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;
-  color:#61708a;position:relative;z-index:2;flex-wrap:wrap;
-}
-.hero-foot a{color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.5)}
-.hero-foot a:hover{border-bottom-style:solid}
+.hero-foot{margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;color:#61708a;position:relative;z-index:2;flex-wrap:wrap}
+.hero-foot a{color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.5);transition:border-bottom-color .2s, color .2s}
+.hero-foot a:hover{border-bottom-style:solid;color:#93c5fd}
 
 /* декоративный компас */
 .compass{
   position:absolute;right:84px;top:50%;width:200px;height:200px;margin-top:-100px;
   border-radius:50%;border:1px solid rgba(96,165,250,.35);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(59,130,246,.22), rgba(10,18,32,.02) 70%);
+  background:radial-gradient(circle at 50% 50%, rgba(59,130,246,.22), rgba(10,18,32,.02) 70%);
   box-shadow:inset 0 0 40px rgba(59,130,246,.18);
 }
-.compass:before{
-  content:"";position:absolute;inset:18px;border-radius:50%;
-  border:1px dashed rgba(96,165,250,.30);
-}
-.compass:after{
-  content:"";position:absolute;inset:52px;border-radius:50%;
-  border:1px solid rgba(96,165,250,.45);
-}
+.compass:before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(96,165,250,.30)}
+.compass:after{content:"";position:absolute;inset:52px;border-radius:50%;border:1px solid rgba(96,165,250,.45)}
 .compass span{
   position:absolute;left:50%;top:50%;width:4px;height:96px;margin:-48px 0 0 -2px;
   background:linear-gradient(180deg, #93c5fd 0%, #3b82f6 55%, transparent 100%);
-  border-radius:2px;transform:rotate(32deg);transform-origin:50% 50%;
+  border-radius:2px;transform-origin:50% 50%;
   box-shadow:0 0 16px rgba(96,165,250,.6);
+  animation:spin 36s linear infinite;
 }
+@keyframes spin{from{transform:rotate(32deg)}to{transform:rotate(392deg)}}
 @media (max-width:1080px){
   .compass{display:none}
   .hero h1{font-size:34px}
@@ -137,8 +134,10 @@ button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
 .stat{
   border:1px solid var(--line);border-radius:16px;padding:18px 20px;
   background:linear-gradient(180deg, rgba(15,26,44,.75), rgba(10,18,32,.75));
+  transition:border-color .25s, transform .2s;
 }
-.stat b{display:block;font-size:34px;font-weight:800;line-height:1.05}
+.stat:hover{transform:translateY(-2px);border-color:var(--line2)}
+.stat b{display:block;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
 .stat.hl{
   border-color:rgba(96,165,250,.45);
@@ -169,8 +168,10 @@ button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
 .chip{
   padding:7px 13px;border-radius:999px;border:1px solid var(--line);
   background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;
+  transition:border-color .18s, color .18s, background .18s, transform .12s;
 }
 .chip:hover{border-color:var(--line2);color:var(--txt)}
+.chip:active{transform:scale(.96)}
 .chip.on{
   background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);
   color:#bfdbfe;font-weight:600;
@@ -179,12 +180,15 @@ button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
   flex:1;min-width:220px;padding:10px 14px;border-radius:10px;
   border:1px solid var(--line);background:rgba(5,10,20,.7);
   color:var(--txt);font-size:13px;outline:none;
+  transition:border-color .2s, box-shadow .2s;
 }
-#q:focus{border-color:var(--accent)}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
 select{
   padding:10px 12px;border-radius:10px;border:1px solid var(--line);
   background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;
+  transition:border-color .2s;
 }
+select:focus{border-color:var(--accent)}
 .count{margin-left:auto;font-size:12px;color:var(--muted)}
 
 /* ---------- карточки ---------- */
@@ -192,9 +196,19 @@ select{
 .card{
   border:1px solid var(--line);border-radius:18px;padding:18px;
   background:linear-gradient(180deg, rgba(16,27,46,.9), rgba(9,16,29,.95));
-  display:flex;flex-direction:column;gap:10px;transition:border-color .15s, transform .15s;
+  display:flex;flex-direction:column;gap:10px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+  animation:cardIn .42s cubic-bezier(.2,.7,.2,1) both;
 }
-.card:hover{border-color:rgba(96,165,250,.45);transform:translateY(-1px)}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(16px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+.card:hover{
+  border-color:rgba(96,165,250,.45);
+  transform:translateY(-2px);
+  box-shadow:0 18px 50px rgba(2,6,20,.45);
+}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cat{
   display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
@@ -202,10 +216,8 @@ select{
   border:1px solid rgba(96,165,250,.25);color:#cfe0ff;max-width:75%;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.cat i{
-  font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#60a5fa,#2563eb);color:#0b1220;font-size:11px;
-}
+.cat i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#60a5fa,#2563eb);color:#0b1220;font-size:11px}
 .src{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
 .card h3{margin:0;font-size:18px;line-height:1.25;font-weight:750}
 .meta{font-size:12.5px;color:var(--muted)}
@@ -213,32 +225,25 @@ select{
 .phone.empty{font-size:12.5px;color:#5b6a85;font-weight:400}
 .score-row{display:flex;align-items:center;gap:10px}
 .bar{flex:1;height:6px;border-radius:99px;background:#182339;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .bar.mid i{background:var(--yellow)}
 .bar.low i{background:var(--red)}
 .score-row b{font-size:12.5px;font-weight:800;color:var(--green)}
 .bar.mid + b{color:var(--yellow)}
 .why{margin:0;font-size:11.5px;line-height:1.5;color:#62718a;min-height:32px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{
-  font-size:11px;padding:5px 10px;border-radius:999px;
-  border:1px solid var(--line2);color:var(--muted);
-}
-.badge.hot{
-  color:#fde68a;border-color:rgba(251,191,36,.45);
-  background:rgba(251,191,36,.10);
-}
-.badge.nosite{
-  color:#fca5a5;border-color:rgba(248,113,113,.4);
-  background:rgba(248,113,113,.08);
-}
+.badge{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.badge.hot{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.10)}
+.badge.nosite{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .actions a{
   flex:1;min-width:110px;text-align:center;padding:10px 12px;border-radius:11px;
   border:1px solid var(--line2);color:var(--txt);font-size:12.5px;text-decoration:none;
   background:rgba(15,26,44,.7);
+  transition:border-color .2s, color .2s, background .2s, transform .12s;
 }
 .actions a:hover{border-color:var(--accent);color:var(--accent2)}
+.actions a:active{transform:translateY(1px)}
 .actions a.avito{
   border-color:rgba(96,165,250,.55);color:#bfdbfe;
   background:rgba(59,130,246,.14);font-weight:600;
@@ -247,6 +252,19 @@ select{
 .card.wrote{border-color:rgba(251,191,36,.35)}
 .card.replied{border-color:rgba(52,211,153,.35)}
 .card.refused{opacity:.55}
+
+/* ---------- view transitions (переходы между состояниями) ---------- */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation-duration:.28s;
+  animation-timing-function:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- уважаем системные настройки ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
 
 @media (max-width:900px){
   .topbar{padding:0 16px;gap:12px}
@@ -262,7 +280,7 @@ select{
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="brand"><span class="dot"></span> Лид-поиск <em>· Авито</em></div>
   <nav class="tabs" id="tabs">
     <a data-sec="all" class="on">Лиды</a>
@@ -316,6 +334,10 @@ select{
       <div class="chips" id="f-niche"></div>
     </div>
     <div class="filter-row">
+      <span class="lbl">Источник</span>
+      <div class="chips" id="f-source"></div>
+    </div>
+    <div class="filter-row">
       <input id="q" placeholder="Поиск по названию, телефону, адресу…">
       <select id="sort">
         <option value="score">Горячие выше</option>
@@ -362,7 +384,7 @@ try { statuses = JSON.parse(localStorage.getItem(LS_STATUS) || "{}"); } catch(e)
 let DATA = MOCK;
 let REPORT = null;
 let state = {
-  sec:"all", city:"Все", niche:"Все",
+  sec:"all", city:"Все", niche:"Все", source:"Все",
   sort:"score", statusFilter:"all", q:"", onlyNoSite:true
 };
 
@@ -373,6 +395,31 @@ function saveStatus(id, val){
   if (!val || val === "new") delete statuses[id];
   else statuses[id] = val;
   try { localStorage.setItem(LS_STATUS, JSON.stringify(statuses)); } catch(e){}
+}
+
+/* --- плавные переходы между состояниями --- */
+function withVT(fn){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !reduce){
+    try { document.startViewTransition(fn); return; } catch(e){}
+  }
+  fn();
+}
+
+function animateNum(el, to){
+  const from = Number(el.dataset.val ?? 0);
+  el.dataset.val = to;
+  if (from === to){ el.textContent = to; return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce){ el.textContent = to; return; }
+  const t0 = performance.now(), dur = 450;
+  function tick(t){
+    const p = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 function normScore(c){
@@ -408,6 +455,7 @@ function realUrl(c){
 const uniq = arr => [...new Set(arr)].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ru"));
 const cities = () => uniq(DATA.map(x => x.city || "—"));
 const niches = () => uniq(DATA.map(x => x.niche || "—"));
+const sources = () => uniq(DATA.map(x => x.source || "—"));
 
 function chip(label, val, cur, cb){
   const b = document.createElement("button");
@@ -419,15 +467,27 @@ function chip(label, val, cur, cb){
 
 function renderFilters(){
   const cityBox = $("#f-city"); cityBox.innerHTML = "";
-  cityBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.city, v => { state.city = v; render(); }));
+  cityBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.city,
+    v => withVT(() => { state.city = v; render(); })));
   cities().forEach(c => cityBox.appendChild(
-    chip(`${c} (${DATA.filter(x=>x.city===c).length})`, c, state.city, v => { state.city = v; render(); })
+    chip(`${c} (${DATA.filter(x=>x.city===c).length})`, c, state.city,
+      v => withVT(() => { state.city = v; render(); }))
   ));
 
   const nBox = $("#f-niche"); nBox.innerHTML = "";
-  nBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.niche, v => { state.niche = v; render(); }));
+  nBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.niche,
+    v => withVT(() => { state.niche = v; render(); })));
   niches().forEach(n => nBox.appendChild(
-    chip(`${n} (${DATA.filter(x=>x.niche===n).length})`, n, state.niche, v => { state.niche = v; render(); })
+    chip(`${n} (${DATA.filter(x=>x.niche===n).length})`, n, state.niche,
+      v => withVT(() => { state.niche = v; render(); }))
+  ));
+
+  const sBox = $("#f-source"); sBox.innerHTML = "";
+  sBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.source,
+    v => withVT(() => { state.source = v; render(); })));
+  sources().forEach(s => sBox.appendChild(
+    chip(`${srcLabel(s)} (${DATA.filter(x => (x.source || "—") === s).length})`, s, state.source,
+      v => withVT(() => { state.source = v; render(); }))
   ));
 
   const heroCity = $("#hero-city");
@@ -439,6 +499,7 @@ function filtered(){
   if (state.onlyNoSite) arr = arr.filter(c => !c.site);
   if (state.city !== "Все") arr = arr.filter(c => c.city === state.city);
   if (state.niche !== "Все") arr = arr.filter(c => c.niche === state.niche);
+  if (state.source !== "Все") arr = arr.filter(c => (c.source || "—") === state.source);
   if (state.statusFilter !== "all") arr = arr.filter(c => st(c.id) === state.statusFilter);
   if (state.sec !== "all") arr = arr.filter(c => st(c.id) === state.sec);
   if (state.q){
@@ -453,12 +514,13 @@ function filtered(){
   return arr;
 }
 
-function card(c){
+function card(c, i){
   const s = normScore(c);
   const status = st(c.id);
   const barCls = s >= 80 ? "" : (s >= 60 ? "mid" : "low");
   const el = document.createElement("article");
   el.className = "card " + status;
+  el.style.animationDelay = (Math.min(i, 12) * 28) + "ms";
 
   const url = realUrl(c);
   const link = url || avitoSearchUrl(c);
@@ -499,16 +561,16 @@ function card(c){
 
   const sel = el.querySelector("select");
   sel.value = status;
-  sel.onchange = () => { saveStatus(c.id, sel.value); render(); };
+  sel.onchange = () => { saveStatus(c.id, sel.value); withVT(() => render()); };
   return el;
 }
 
 function renderStats(){
   const cnt = v => DATA.filter(c => st(c.id) === v).length;
-  $("#s-all").textContent = DATA.length;
-  $("#s-new").textContent = cnt("new");
-  $("#s-wrote").textContent = cnt("wrote");
-  $("#s-replied").textContent = cnt("replied");
+  animateNum($("#s-all"), DATA.length);
+  animateNum($("#s-new"), cnt("new"));
+  animateNum($("#s-wrote"), cnt("wrote"));
+  animateNum($("#s-replied"), cnt("replied"));
 }
 
 function renderReport(){
@@ -538,30 +600,38 @@ function render(){
     grid.innerHTML = `<div style="color:#8391a8;font-size:14px">Ничего не найдено — смени фильтры.</div>`;
     return;
   }
-  arr.forEach(c => grid.appendChild(card(c)));
+  arr.forEach((c, i) => grid.appendChild(card(c, i)));
 }
 
 document.querySelectorAll("#tabs a").forEach(a => {
   a.onclick = () => {
     document.querySelectorAll("#tabs a").forEach(x => x.classList.remove("on"));
     a.classList.add("on");
-    state.sec = a.dataset.sec;
-    render();
+    withVT(() => { state.sec = a.dataset.sec; render(); });
   };
 });
 
-$("#q").oninput = e => { state.q = e.target.value.trim(); render(); };
-$("#sort").onchange = e => { state.sort = e.target.value; render(); };
-$("#status-filter").onchange = e => { state.statusFilter = e.target.value; render(); };
-$("#only-nosite").onchange = e => { state.onlyNoSite = e.target.checked; render(); };
+let qTimer = null;
+$("#q").oninput = e => {
+  state.q = e.target.value.trim();
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => render(), 120);
+};
+$("#sort").onchange = e => { withVT(() => { state.sort = e.target.value; render(); }); };
+$("#status-filter").onchange = e => { withVT(() => { state.statusFilter = e.target.value; render(); }); };
+$("#only-nosite").onchange = e => { withVT(() => { state.onlyNoSite = e.target.checked; render(); }); };
+
 $("#hero-go").onclick = () => {
   const v = $("#hero-city").value.trim();
-  state.city = v || "Все";
-  state.niche = "Все";
-  render();
+  withVT(() => {
+    state.city = v || "Все";
+    state.niche = "Все";
+    render();
+  });
   updateAvitoSearch();
 };
 $("#hero-city").onkeydown = e => { if (e.key === "Enter") $("#hero-go").click(); };
+$("#hero-city").oninput = updateAvitoSearch;
 
 function updateAvitoSearch(){
   const city = ($("#hero-city").value || "").trim();
@@ -570,11 +640,8 @@ function updateAvitoSearch(){
   if (state.niche !== "Все") parts.push(state.niche);
   const q = parts.join(" ").trim();
   const a = $("#avito-search");
-  a.href = q
-    ? "https://www.avito.ru/all?q=" + encodeURIComponent(q)
-    : "https://www.avito.ru/";
+  a.href = q ? "https://www.avito.ru/all?q=" + encodeURIComponent(q) : "https://www.avito.ru/";
 }
-$("#hero-city").oninput = updateAvitoSearch;
 
 $("#btn-refresh").onclick = () => loadData();
 $("#btn-csv").onclick = () => {
@@ -605,9 +672,15 @@ async function loadData(){
     const r2 = await fetch("data/report.json?ts=" + Date.now());
     if (r2.ok) REPORT = await r2.json();
   } catch(e){ REPORT = null; }
-  render();
+  withVT(() => render());
   updateAvitoSearch();
 }
+
+/* тень у шапки при прокрутке */
+const topbar = document.getElementById("topbar");
+window.addEventListener("scroll", () => {
+  topbar.classList.toggle("scrolled", window.scrollY > 8);
+}, {passive:true});
 
 loadData();
 </script>
