@@ -23,11 +23,10 @@ body{
   color:var(--txt);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
-  animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both;
+  animation:pageIn .45s cubic-bezier(.2,.7,.2,1) both;
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ---------- верхняя панель ---------- */
 .topbar{
   height:68px; display:flex; align-items:center; gap:26px;
   padding:0 32px; border-bottom:1px solid rgba(96,165,250,.14);
@@ -35,10 +34,7 @@ body{
   position:sticky; top:0; z-index:20;
   transition:background .3s, box-shadow .3s;
 }
-.topbar.scrolled{
-  background:rgba(7,11,20,.94);
-  box-shadow:0 8px 30px rgba(2,6,20,.55);
-}
+.topbar.scrolled{background:rgba(7,11,20,.95);box-shadow:0 8px 30px rgba(2,6,20,.55)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
 .brand .dot{
   width:26px;height:26px;border-radius:50%;display:block;
@@ -53,23 +49,19 @@ body{
   transition:color .18s, background .18s, border-color .18s;
 }
 .tabs a:hover{color:var(--txt);background:rgba(96,165,250,.08)}
-.tabs a.on{
-  color:#dbeafe;border-color:rgba(96,165,250,.45);
-  background:rgba(59,130,246,.14);
-}
+.tabs a.on{color:#dbeafe;border-color:rgba(96,165,250,.45);background:rgba(59,130,246,.14)}
 .top-actions{margin-left:auto;display:flex;gap:8px}
 button.ghost{
   padding:9px 14px;border-radius:10px;border:1px solid var(--line2);
   background:rgba(15,26,44,.8);color:var(--txt);font-size:13px;cursor:pointer;
-  transition:border-color .2s, color .2s, background .2s, transform .12s;
+  transition:border-color .2s, color .2s, transform .12s;
 }
 button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
 button.ghost:active{transform:translateY(1px)}
 
-/* ---------- контейнер ---------- */
 .container{max-width:1300px;margin:0 auto;padding:26px 24px 80px}
 
-/* ---------- герой ---------- */
+/* герой */
 .hero{
   position:relative;overflow:hidden;border-radius:24px;
   border:1px solid rgba(96,165,250,.30);
@@ -87,8 +79,7 @@ button.ghost:active{transform:translateY(1px)}
 .hero-search input{
   flex:1;padding:16px 20px;font-size:15px;border-radius:13px;
   border:1px solid var(--line2);background:rgba(5,10,20,.8);
-  color:var(--txt);outline:none;
-  transition:border-color .2s, box-shadow .2s;
+  color:var(--txt);outline:none;transition:border-color .2s, box-shadow .2s;
 }
 .hero-search input::placeholder{color:#5d6c87}
 .hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
@@ -97,17 +88,16 @@ button.ghost:active{transform:translateY(1px)}
   font-size:15px;font-weight:700;color:#fff;
   background:linear-gradient(180deg,#4b8dfa,#2563eb);
   box-shadow:0 8px 24px rgba(37,99,235,.35);
-  transition:filter .2s, transform .15s, box-shadow .2s;
+  transition:filter .2s, transform .15s;
 }
 .primary:hover{filter:brightness(1.08)}
 .primary:active{transform:translateY(1px) scale(.995)}
 .check{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;color:var(--muted);cursor:pointer;position:relative;z-index:2}
 .check input{width:16px;height:16px;accent-color:var(--accent)}
 .hero-foot{margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;color:#61708a;position:relative;z-index:2;flex-wrap:wrap}
-.hero-foot a{color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.5);transition:border-bottom-color .2s, color .2s}
+.hero-foot a{color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.5);transition:color .2s}
 .hero-foot a:hover{border-bottom-style:solid;color:#93c5fd}
 
-/* декоративный компас */
 .compass{
   position:absolute;right:84px;top:50%;width:200px;height:200px;margin-top:-100px;
   border-radius:50%;border:1px solid rgba(96,165,250,.35);
@@ -124,12 +114,9 @@ button.ghost:active{transform:translateY(1px)}
   animation:spin 36s linear infinite;
 }
 @keyframes spin{from{transform:rotate(32deg)}to{transform:rotate(392deg)}}
-@media (max-width:1080px){
-  .compass{display:none}
-  .hero h1{font-size:34px}
-}
+@media (max-width:1080px){ .compass{display:none} .hero h1{font-size:34px} }
 
-/* ---------- статистика ---------- */
+/* статистика */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
 .stat{
   border:1px solid var(--line);border-radius:16px;padding:18px 20px;
@@ -139,10 +126,7 @@ button.ghost:active{transform:translateY(1px)}
 .stat:hover{transform:translateY(-2px);border-color:var(--line2)}
 .stat b{display:block;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
-.stat.hl{
-  border-color:rgba(96,165,250,.45);
-  background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75));
-}
+.stat.hl{border-color:rgba(96,165,250,.45);background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75))}
 .stat.hl b{color:var(--accent2)}
 
 .report{
@@ -153,17 +137,11 @@ button.ghost:active{transform:translateY(1px)}
 .report b{color:var(--txt)}
 .report .bad{color:var(--red)}
 
-/* ---------- фильтры ---------- */
-.filters{
-  border:1px solid var(--line);border-radius:18px;padding:18px 20px;
-  background:rgba(11,18,32,.7);margin-bottom:18px;
-}
+/* фильтры */
+.filters{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(11,18,32,.7);margin-bottom:18px}
 .filter-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
 .filter-row:last-child{margin-bottom:0;align-items:center;flex-wrap:wrap}
-.lbl{
-  width:64px;flex:0 0 64px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:#5b6a85;font-weight:800;padding-top:7px;
-}
+.lbl{width:64px;flex:0 0 64px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5b6a85;font-weight:800;padding-top:7px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
   padding:7px 13px;border-radius:999px;border:1px solid var(--line);
@@ -171,44 +149,32 @@ button.ghost:active{transform:translateY(1px)}
   transition:border-color .18s, color .18s, background .18s, transform .12s;
 }
 .chip:hover{border-color:var(--line2);color:var(--txt)}
-.chip:active{transform:scale(.96)}
-.chip.on{
-  background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);
-  color:#bfdbfe;font-weight:600;
-}
+.chip:active{transform:scale(.95)}
+.chip.on{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);color:#bfdbfe;font-weight:600}
 #q{
   flex:1;min-width:220px;padding:10px 14px;border-radius:10px;
   border:1px solid var(--line);background:rgba(5,10,20,.7);
-  color:var(--txt);font-size:13px;outline:none;
-  transition:border-color .2s, box-shadow .2s;
+  color:var(--txt);font-size:13px;outline:none;transition:border-color .2s, box-shadow .2s;
 }
 #q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
 select{
   padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;
-  transition:border-color .2s;
+  background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;transition:border-color .2s;
 }
 select:focus{border-color:var(--accent)}
 .count{margin-left:auto;font-size:12px;color:var(--muted)}
 
-/* ---------- карточки ---------- */
+/* карточки */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 .card{
   border:1px solid var(--line);border-radius:18px;padding:18px;
   background:linear-gradient(180deg, rgba(16,27,46,.9), rgba(9,16,29,.95));
   display:flex;flex-direction:column;gap:10px;
   transition:border-color .2s, transform .2s, box-shadow .2s;
-  animation:cardIn .42s cubic-bezier(.2,.7,.2,1) both;
+  animation:cardIn .4s cubic-bezier(.2,.7,.2,1) both;
 }
-@keyframes cardIn{
-  from{opacity:0;transform:translateY(16px) scale(.985)}
-  to{opacity:1;transform:none}
-}
-.card:hover{
-  border-color:rgba(96,165,250,.45);
-  transform:translateY(-2px);
-  box-shadow:0 18px 50px rgba(2,6,20,.45);
-}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.card:hover{border-color:rgba(96,165,250,.45);transform:translateY(-2px);box-shadow:0 18px 50px rgba(2,6,20,.45)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cat{
   display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
@@ -244,28 +210,16 @@ select:focus{border-color:var(--accent)}
 }
 .actions a:hover{border-color:var(--accent);color:var(--accent2)}
 .actions a:active{transform:translateY(1px)}
-.actions a.avito{
-  border-color:rgba(96,165,250,.55);color:#bfdbfe;
-  background:rgba(59,130,246,.14);font-weight:600;
-}
+.actions a.avito{border-color:rgba(96,165,250,.55);color:#bfdbfe;background:rgba(59,130,246,.14);font-weight:600}
 .card select{margin-top:auto}
 .card.wrote{border-color:rgba(251,191,36,.35)}
 .card.replied{border-color:rgba(52,211,153,.35)}
 .card.refused{opacity:.55}
 
-/* ---------- view transitions (переходы между состояниями) ---------- */
-::view-transition-old(root),
-::view-transition-new(root){
-  animation-duration:.28s;
-  animation-timing-function:cubic-bezier(.2,.7,.2,1);
-}
-
-/* ---------- уважаем системные настройки ---------- */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
 }
-
 @media (max-width:900px){
   .topbar{padding:0 16px;gap:12px}
   .tabs{display:none}
@@ -397,29 +351,49 @@ function saveStatus(id, val){
   try { localStorage.setItem(LS_STATUS, JSON.stringify(statuses)); } catch(e){}
 }
 
-/* --- плавные переходы между состояниями --- */
-function withVT(fn){
+/* ---------- плавный переход между состояниями (работает везде) ---------- */
+let softTimer = null;
+
+function softUpdate(applyFn){
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (document.startViewTransition && !reduce){
-    try { document.startViewTransition(fn); return; } catch(e){}
-  }
-  fn();
+  if (reduce){ applyFn(); return; }
+
+  const regions = [
+    document.getElementById("grid"),
+    document.querySelector(".filters"),
+    document.querySelector(".stats")
+  ].filter(Boolean);
+
+  regions.forEach(r => {
+    r.style.transition = "opacity .14s cubic-bezier(.2,.7,.2,1), transform .14s cubic-bezier(.2,.7,.2,1)";
+    r.style.opacity = ".35";
+    r.style.transform = "translateY(5px)";
+  });
+
+  clearTimeout(softTimer);
+  softTimer = setTimeout(() => {
+    applyFn();
+    requestAnimationFrame(() => {
+      regions.forEach(r => {
+        r.style.opacity = "1";
+        r.style.transform = "none";
+      });
+    });
+  }, 150);
 }
 
 function animateNum(el, to){
   const from = Number(el.dataset.val ?? 0);
   el.dataset.val = to;
   if (from === to){ el.textContent = to; return; }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce){ el.textContent = to; return; }
-  const t0 = performance.now(), dur = 450;
-  function tick(t){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = to; return; }
+  const t0 = performance.now(), dur = 420;
+  (function tick(t){
     const p = Math.min(1, (t - t0) / dur);
     const e = 1 - Math.pow(1 - p, 3);
     el.textContent = Math.round(from + (to - from) * e);
     if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+  })(t0);
 }
 
 function normScore(c){
@@ -448,8 +422,9 @@ function avitoSearchUrl(c){
 }
 function realUrl(c){
   const u = (c.url || "").trim();
-  if (/^https?:\/\//i.test(u) && !/^https?:\/\/(www\.)?avito\.ru\/?$/i.test(u)) return u;
-  return "";
+  if (!/^https?:\/\//i.test(u)) return "";
+  if (/^https?:\/\/(www\.)?avito\.ru\/?$/i.test(u)) return "";
+  return u;
 }
 
 const uniq = arr => [...new Set(arr)].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ru"));
@@ -468,26 +443,26 @@ function chip(label, val, cur, cb){
 function renderFilters(){
   const cityBox = $("#f-city"); cityBox.innerHTML = "";
   cityBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.city,
-    v => withVT(() => { state.city = v; render(); })));
+    v => softUpdate(() => { state.city = v; render(); })));
   cities().forEach(c => cityBox.appendChild(
     chip(`${c} (${DATA.filter(x=>x.city===c).length})`, c, state.city,
-      v => withVT(() => { state.city = v; render(); }))
+      v => softUpdate(() => { state.city = v; render(); }))
   ));
 
   const nBox = $("#f-niche"); nBox.innerHTML = "";
   nBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.niche,
-    v => withVT(() => { state.niche = v; render(); })));
+    v => softUpdate(() => { state.niche = v; render(); })));
   niches().forEach(n => nBox.appendChild(
     chip(`${n} (${DATA.filter(x=>x.niche===n).length})`, n, state.niche,
-      v => withVT(() => { state.niche = v; render(); }))
+      v => softUpdate(() => { state.niche = v; render(); }))
   ));
 
   const sBox = $("#f-source"); sBox.innerHTML = "";
   sBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.source,
-    v => withVT(() => { state.source = v; render(); })));
+    v => softUpdate(() => { state.source = v; render(); })));
   sources().forEach(s => sBox.appendChild(
     chip(`${srcLabel(s)} (${DATA.filter(x => (x.source || "—") === s).length})`, s, state.source,
-      v => withVT(() => { state.source = v; render(); }))
+      v => softUpdate(() => { state.source = v; render(); }))
   ));
 
   const heroCity = $("#hero-city");
@@ -520,7 +495,7 @@ function card(c, i){
   const barCls = s >= 80 ? "" : (s >= 60 ? "mid" : "low");
   const el = document.createElement("article");
   el.className = "card " + status;
-  el.style.animationDelay = (Math.min(i, 12) * 28) + "ms";
+  el.style.animationDelay = (Math.min(i, 12) * 26) + "ms";
 
   const url = realUrl(c);
   const link = url || avitoSearchUrl(c);
@@ -561,7 +536,7 @@ function card(c, i){
 
   const sel = el.querySelector("select");
   sel.value = status;
-  sel.onchange = () => { saveStatus(c.id, sel.value); withVT(() => render()); };
+  sel.onchange = () => { saveStatus(c.id, sel.value); softUpdate(() => render()); };
   return el;
 }
 
@@ -607,7 +582,7 @@ document.querySelectorAll("#tabs a").forEach(a => {
   a.onclick = () => {
     document.querySelectorAll("#tabs a").forEach(x => x.classList.remove("on"));
     a.classList.add("on");
-    withVT(() => { state.sec = a.dataset.sec; render(); });
+    softUpdate(() => { state.sec = a.dataset.sec; render(); });
   };
 });
 
@@ -617,13 +592,13 @@ $("#q").oninput = e => {
   clearTimeout(qTimer);
   qTimer = setTimeout(() => render(), 120);
 };
-$("#sort").onchange = e => { withVT(() => { state.sort = e.target.value; render(); }); };
-$("#status-filter").onchange = e => { withVT(() => { state.statusFilter = e.target.value; render(); }); };
-$("#only-nosite").onchange = e => { withVT(() => { state.onlyNoSite = e.target.checked; render(); }); };
+$("#sort").onchange = e => softUpdate(() => { state.sort = e.target.value; render(); });
+$("#status-filter").onchange = e => softUpdate(() => { state.statusFilter = e.target.value; render(); });
+$("#only-nosite").onchange = e => softUpdate(() => { state.onlyNoSite = e.target.checked; render(); });
 
 $("#hero-go").onclick = () => {
   const v = $("#hero-city").value.trim();
-  withVT(() => {
+  softUpdate(() => {
     state.city = v || "Все";
     state.niche = "Все";
     render();
@@ -672,11 +647,10 @@ async function loadData(){
     const r2 = await fetch("data/report.json?ts=" + Date.now());
     if (r2.ok) REPORT = await r2.json();
   } catch(e){ REPORT = null; }
-  withVT(() => render());
+  softUpdate(() => render());
   updateAvitoSearch();
 }
 
-/* тень у шапки при прокрутке */
 const topbar = document.getElementById("topbar");
 window.addEventListener("scroll", () => {
   topbar.classList.toggle("scrolled", window.scrollY > 8);
