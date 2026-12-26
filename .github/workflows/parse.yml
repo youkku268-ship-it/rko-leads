@@ -29,18 +29,14 @@ jobs:
       - name: Зависимости
         run: pip install requests
 
+      - name: Собрать OpenStreetMap
+        run: python parser_osm.py --config queries.json
+
       - name: Собрать Яндекс и 2ГИС
         env:
           YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
           TWO_GIS_KEY: ${{ secrets.TWO_GIS_KEY }}
         run: python parser_maps.py --config queries.json
-
-      - name: Собрать Авито (выключено по умолчанию)
-        if: ${{ vars.AVITO_ENABLED == 'true' }}
-        continue-on-error: true
-        env:
-          AVITO_PROXY: ${{ secrets.AVITO_PROXY }}
-        run: python parser_avito.py --config queries.json
 
       - name: Показать отчёт
         run: cat data/report.json || true
@@ -63,5 +59,3 @@ jobs:
         with:
           name: leads
           path: data/
-                - name: Собрать OpenStreetMap
-        run: python parser_osm.py --config queries.json
