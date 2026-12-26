@@ -11,6 +11,7 @@
   --txt:#e8eefb; --muted:#8391a8;
   --accent:#3b82f6; --accent2:#60a5fa;
   --green:#34d399; --yellow:#fbbf24; --red:#f87171;
+  --osm:#a855f7;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -119,6 +120,8 @@ button.ghost:active{transform:translateY(1px)}
   color:#d1fae5}
 .source-switch button[data-src="avito"].on{background:linear-gradient(180deg,rgba(251,191,36,.28),rgba(217,119,6,.22));
   color:#fde68a}
+.source-switch button[data-src="osm"].on{background:linear-gradient(180deg,rgba(168,85,247,.30),rgba(126,34,206,.24));
+  color:#e9d5ff}
 .source-counts{margin-left:auto;font-size:12px;color:var(--muted)}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
@@ -208,6 +211,8 @@ select:focus{border-color:var(--accent)}
   background:rgba(59,130,246,.14);font-weight:600}
 .actions a.map.gis{border-color:rgba(52,211,153,.55);color:#d1fae5;
   background:rgba(16,185,129,.14)}
+.actions a.map.osm{border-color:rgba(168,85,247,.55);color:#e9d5ff;
+  background:rgba(168,85,247,.14)}
 .card select{margin-top:auto}
 .card.wrote{border-color:rgba(251,191,36,.35)}
 .card.replied{border-color:rgba(52,211,153,.35)}
@@ -251,7 +256,7 @@ select:focus{border-color:var(--accent)}
 
   <section class="hero">
     <div class="hero-glow"></div>
-    <div class="eyebrow">Поиск компаний · Яндекс.Карты · 2ГИС</div>
+    <div class="eyebrow">Поиск компаний · OpenStreetMap · 2ГИС</div>
     <h1>Клиенты в вашем городе</h1>
     <div class="hero-search">
       <input id="hero-city" placeholder="Город, например Екатеринбург">
@@ -261,7 +266,7 @@ select:focus{border-color:var(--accent)}
       <input type="checkbox" id="only-nosite" checked> Только компании без сайта
     </label>
     <div class="hero-foot">
-      <span>Данные: <b>data/companies.json</b></span>
+      <span>Данные: <b>data/leads.json</b></span>
       <a id="map-search" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Искать на карте ↗</a>
     </div>
     <div class="compass"><span></span></div>
@@ -271,8 +276,9 @@ select:focus{border-color:var(--accent)}
     <span class="source-label">Источник</span>
     <div class="source-switch" id="source-switch">
       <button data-src="all" class="on">Все</button>
-      <button data-src="yandex">Яндекс.Карты</button>
+      <button data-src="osm">OpenStreetMap</button>
       <button data-src="2gis">2ГИС</button>
+      <button data-src="yandex">Яндекс</button>
       <button data-src="avito">Авито</button>
     </div>
     <span class="source-counts" id="source-counts"></span>
@@ -318,15 +324,16 @@ select:focus{border-color:var(--accent)}
 </main>
 
 <script>
+/* демо-данные — показываются, только если data/leads.json пустой */
 const MOCK = [
   {id:"demo-1", name:"Студия красоты Марины Андреевой", city:"Екатеринбург",
    address:"Московская улица", phone:"+7 343 206-52-00", niche:"Красота и здоровье",
-   source:"yandex", site:"", url:"", score:80, why:["сайта нет","телефон есть","адрес есть"]},
+   source:"osm", site:"", url:"", score:80, why:["сайта нет","телефон есть","адрес есть"]},
   {id:"demo-2", name:"Bon Salon", city:"Екатеринбург", address:"улица Горького",
    phone:"+7 900 201-27-01", niche:"Красота и здоровье", source:"2gis", site:"",
    url:"", score:80, why:["сайта нет","телефон есть"]},
   {id:"demo-3", name:"Абрис", city:"Екатеринбург", address:"Складской проезд",
-   phone:"+7 962 341-67-77", niche:"Автосервис", source:"yandex", site:"",
+   phone:"+7 962 341-67-77", niche:"Автосервис", source:"osm", site:"",
    url:"", score:70, why:["сайта нет","телефон есть"]},
   {id:"demo-4", name:"Кофе 18+", city:"Екатеринбург", address:"улица Крауля",
    phone:"+7 343 231-57-17", niche:"Общепит", source:"2gis", site:"",
@@ -336,7 +343,7 @@ const MOCK = [
    site:"potolki-pro.ru", url:"", score:52, why:["телефон есть"]}
 ];
 
-const LS_STATUS = "rko_status_v4";
+const LS_STATUS = "rko_status_v5";
 let statuses = {};
 try { statuses = JSON.parse(localStorage.getItem(LS_STATUS) || "{}"); } catch(e) { statuses = {}; }
 
@@ -356,6 +363,7 @@ function saveStatus(id, val){
   try { localStorage.setItem(LS_STATUS, JSON.stringify(statuses)); } catch(e){}
 }
 
+/* ---------- мягкий переход ---------- */
 let softTimer = null;
 function softUpdate(applyFn){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches){ applyFn(); return; }
@@ -407,10 +415,10 @@ function whyText(c){
   if (!c.site) p.push("сайта нет");
   if (c.phone) p.push("телефон есть");
   if (c.address) p.push("адрес есть");
-  if (c.url) p.push("ссылка на объявление");
+  if (c.url) p.push("ссылка на карту");
   return "Почему: " + (p.join(", ") || "мало данных");
 }
-const srcLabel = s => ({avito:"Авито", yandex:"Яндекс", "2gis":"2ГИС"}[s] || s || "—");
+const srcLabel = s => ({osm:"OSM", yandex:"Яндекс", "2gis":"2ГИС", avito:"Авито"}[s] || s || "—");
 
 function mapLink(c){
   const u = (c.url || "").trim();
@@ -418,6 +426,7 @@ function mapLink(c){
   const q = [c.name, c.city].filter(Boolean).join(" ");
   if (c.source === "2gis") return "https://2gis.ru/search/" + encodeURIComponent(q);
   if (c.source === "avito") return "https://www.avito.ru/all?q=" + encodeURIComponent(q);
+  if (c.source === "osm") return "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q);
   return "https://yandex.ru/maps/?text=" + encodeURIComponent(q);
 }
 
@@ -483,9 +492,12 @@ function card(c, i){
   el.style.animationDelay = (Math.min(i, 12) * 26) + "ms";
 
   const link = mapLink(c);
-  const isGis = (c.source === "2gis");
+  const isGis = c.source === "2gis";
+  const isOsm = c.source === "osm";
   const label = c.source === "avito" ? "Открыть на Авито ↗"
-              : (isGis ? "Открыть в 2ГИС ↗" : "Открыть на карте ↗");
+              : isGis ? "Открыть в 2ГИС ↗"
+              : isOsm ? "Открыть на карте ↗"
+              : "Открыть на карте ↗";
 
   const phoneHtml = c.phone
     ? `<div class="phone">${esc(c.phone)}</div>`
@@ -509,9 +521,9 @@ function card(c, i){
       ${c.site ? `<span class="badge">сайт: ${esc(c.site)}</span>` : `<span class="badge nosite">Сайт не указан</span>`}
     </div>
     <div class="actions">
-      <a class="map ${isGis ? "gis" : ""}" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>
+      <a class="map ${isGis ? "gis" : (isOsm ? "osm" : "")}" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>
       ${c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g,""))}">Позвонить</a>` : ""}
-      ${c.site ? `<a href="https://${esc(c.site)}" target="_blank" rel="noopener">Сайт</a>` : ""}
+      ${c.site ? `<a href="${c.site.startsWith("http") ? esc(c.site) : "https://" + esc(c.site)}" target="_blank" rel="noopener">Сайт</a>` : ""}
     </div>
     <select data-id="${esc(c.id)}">
       <option value="new">Новый</option>
@@ -537,7 +549,7 @@ function renderStats(){
 function renderSourceCounts(){
   const by = s => DATA.filter(c => (c.source || "") === s).length;
   $("#source-counts").textContent =
-    `Яндекс: ${by("yandex")} · 2ГИС: ${by("2gis")} · Авито: ${by("avito")}`;
+    `OSM: ${by("osm")} · 2ГИС: ${by("2gis")} · Яндекс: ${by("yandex")} · Авито: ${by("avito")}`;
 }
 
 function renderReport(){
@@ -547,11 +559,15 @@ function renderReport(){
     return;
   }
   const dt = REPORT.generated_at ? REPORT.generated_at.replace("T"," ").replace("+00:00"," UTC") : "—";
-  box.innerHTML =
-    `Обновлено: <b>${esc(dt)}</b> · запросов: <b>${REPORT.requests ?? 0}</b> · ` +
-    `новых: <b>${REPORT.added ?? 0}</b> · в базе: <b>${REPORT.total ?? DATA.length}</b> · ` +
-    `горячих: <b>${REPORT.hot ?? 0}</b>` +
-    (REPORT.blocked ? ` · <span class="bad">последний запуск упёрся в блокировку</span>` : "");
+  const bits = [
+    `Обновлено: <b>${esc(dt)}</b>`,
+    `в базе: <b>${REPORT.total ?? DATA.length}</b>`
+  ];
+  if (REPORT.with_phone != null) bits.push(`с телефоном: <b>${REPORT.with_phone}</b>`);
+  if (REPORT.osm != null) bits.push(`OSM: <b>${REPORT.osm}</b>`);
+  if (REPORT["2gis"] != null) bits.push(`2ГИС: <b>${REPORT["2gis"]}</b>`);
+  if (REPORT.hot != null) bits.push(`горячих: <b>${REPORT.hot}</b>`);
+  box.innerHTML = bits.join(" · ");
 }
 
 function render(){
@@ -619,6 +635,7 @@ function updateMapSearch(){
   const a = $("#map-search");
   if (state.source === "2gis") a.href = q ? "https://2gis.ru/search/" + encodeURIComponent(q) : "https://2gis.ru/";
   else if (state.source === "avito") a.href = q ? "https://www.avito.ru/all?q=" + encodeURIComponent(q) : "https://www.avito.ru/";
+  else if (state.source === "osm") a.href = q ? "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q) : "https://www.openstreetmap.org/";
   else a.href = q ? "https://yandex.ru/maps/?text=" + encodeURIComponent(q) : "https://yandex.ru/maps/";
 }
 
@@ -638,19 +655,54 @@ $("#btn-csv").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 };
 
+/* ---------- загрузка данных ---------- */
+async function loadReport(){
+  try {
+    const r = await fetch("data/report.json?ts=" + Date.now());
+    if (r.ok) REPORT = await r.json();
+    else REPORT = null;
+  } catch(e){ REPORT = null; }
+}
+
 async function loadData(){
+  // 1) приоритет — leads.json (формат CRM)
+  try {
+    const r = await fetch("data/leads.json?ts=" + Date.now());
+    if (r.ok){
+      const j = await r.json();
+      if (Array.isArray(j) && j.length){
+        DATA = j.map((x, i) => ({
+          id: "lead-" + i,
+          name: x["Название"] || "",
+          city: x["Город"] || "",
+          address: x["_адрес"] || "",
+          phone: x["Телефон"] || "",
+          niche: x["Ниша"] || "Без ниши",
+          source: (x["Источник"] || "osm").toLowerCase(),
+          site: (x["Сайт"] || "").replace(/^https?:\/\//, ""),
+          url: x["Карта"] || "",
+          vk: x["VK"] || "",
+          score: 0,
+          why: []
+        }));
+        await loadReport();
+        softUpdate(() => render());
+        updateMapSearch();
+        return;
+      }
+    }
+  } catch(e){ console.warn("leads.json нет", e); }
+
+  // 2) фолбэк — companies.json
   try {
     const r = await fetch("data/companies.json?ts=" + Date.now());
-    if (!r.ok) throw new Error("companies.json " + r.status);
-    const j = await r.json();
-    if (Array.isArray(j) && j.length) DATA = j;
-  } catch(e){
-    console.warn("companies.json не загружен — демо-данные", e);
-  }
-  try {
-    const r2 = await fetch("data/report.json?ts=" + Date.now());
-    if (r2.ok) REPORT = await r2.json();
-  } catch(e){ REPORT = null; }
+    if (r.ok){
+      const j = await r.json();
+      if (Array.isArray(j) && j.length) DATA = j;
+    }
+  } catch(e){ console.warn("companies.json нет", e); }
+
+  await loadReport();
   softUpdate(() => render());
   updateMapSearch();
 }
