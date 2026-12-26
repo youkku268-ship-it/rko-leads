@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Яндекс.Карты + 2ГИС → data/companies.json (тот же файл, что и Авито)
+"""Яндекс.Карты + 2ГИС → data/companies.json (общий файл с Авито)
 
-Ключи берутся из переменных окружения:
-    YANDEX_API_KEY   — Places API: поиск по организациям
-    TWO_GIS_KEY      — Catalog API 3.0
+Ключи через переменные окружения:
+    YANDEX_API_KEY  — Places API (поиск организаций)
+    TWO_GIS_KEY     — Catalog API 3.0
 
 Если ключа нет — источник пропускается.
 """
@@ -21,14 +21,7 @@ from pathlib import Path
 
 import requests
 
-from parser_avito import (
-    REPORT_FILE,
-    city_slug,
-    merge_save,
-    score_company,
-)
-
-# ============================ Координаты городов ============================
+from parser_avito import REPORT_FILE, merge_save, score_company
 
 CITY_COORDS = {
     "москва": (55.7558, 37.6173),
@@ -167,7 +160,7 @@ def fetch_yandex(query: str, city: str, key: str, session, limit: int = 50) -> l
 # ============================ 2ГИС ============================
 
 
-def fetch_2gis(query: str, city: str, key: str, session, limit: int = 50) -> list:
+def fetch_2gis(query: str, city: str, key: str, session, limit: int = 30) -> list:
     params = {
         "q": f"{query} {city}",
         "key": key,
@@ -209,8 +202,6 @@ def fetch_2gis(query: str, city: str, key: str, session, limit: int = 50) -> lis
                 elif t in ("website", "url") and not site:
                     site = norm_site(val)
 
-        point = it.get("point") or {}
-        lat, lon = point.get("lat"), point.get("lon")
         url = f"https://2gis.ru/firm/{it.get('id')}" if it.get("id") else ""
 
         out.append(base_company(
@@ -228,7 +219,7 @@ def run(cfg: dict):
     gis_key = os.getenv("TWO_GIS_KEY", "").strip()
 
     if not yandex_key and not gis_key:
-        print("[i] Нет ключей YANDEX_API_KEY / TWO_GIS_KEY — карты пропускаем.")
+        print("[i] нет ключей YANDEX_API_KEY / TWO_GIS_KEY — карты пропускаем")
         return
 
     cities = cfg.get("cities") or []
@@ -268,13 +259,22 @@ def run(cfg: dict):
 
     result, added = merge_save(collected)
 
-    # домешиваем инфу в общий отчёт
     report = {}
     if REPORT_FILE.exists():
         try:
             report = json.loads(REPORT_FILE.read_text(encoding="utf-8"))
         except Exception:
             report = {}
+
+    report.setdefault("requests", 0)
+    report["requests"] = int(report.get("requests", 0)) + stats["requests"]
+    report.setdefault("collected", 0)
+    report["collected"] = int(report.get("collected", 0)) + len(collected)
+    report.setdefault("added", 0)
+    report["added"] = int(report.get("added", 0)) + added
+    report["total"] = len(result)
+    report["hot"] = sum(1 for x in result if int(x.get("score") or 0) >= 80)
+    report["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     report["maps"] = {
         **stats,
         "collected": len(collected),
@@ -282,6 +282,7 @@ def run(cfg: dict):
         "total_after": len(result),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
