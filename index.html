@@ -36,152 +36,167 @@ body{
 }
 .topbar.scrolled{background:rgba(7,11,20,.95);box-shadow:0 8px 30px rgba(2,6,20,.55)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.brand .dot{
-  width:26px;height:26px;border-radius:50%;display:block;
+.brand .dot{width:26px;height:26px;border-radius:50%;display:block;
   background:conic-gradient(from 210deg, #2563eb, #60a5fa, #a855f7, #2563eb);
-  box-shadow:0 0 18px rgba(96,165,250,.7);
-}
+  box-shadow:0 0 18px rgba(96,165,250,.7)}
 .brand em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px}
 .tabs{display:flex;gap:6px;margin-left:22px}
-.tabs a{
-  padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--muted);
+.tabs a{padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--muted);
   cursor:pointer;text-decoration:none;border:1px solid transparent;user-select:none;
-  transition:color .18s, background .18s, border-color .18s;
-}
+  transition:color .18s, background .18s, border-color .18s}
 .tabs a:hover{color:var(--txt);background:rgba(96,165,250,.08)}
 .tabs a.on{color:#dbeafe;border-color:rgba(96,165,250,.45);background:rgba(59,130,246,.14)}
 .top-actions{margin-left:auto;display:flex;gap:8px}
-button.ghost{
-  padding:9px 14px;border-radius:10px;border:1px solid var(--line2);
+button.ghost{padding:9px 14px;border-radius:10px;border:1px solid var(--line2);
   background:rgba(15,26,44,.8);color:var(--txt);font-size:13px;cursor:pointer;
-  transition:border-color .2s, color .2s, transform .12s;
-}
+  transition:border-color .2s, color .2s, transform .12s}
 button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
 button.ghost:active{transform:translateY(1px)}
 
 .container{max-width:1300px;margin:0 auto;padding:26px 24px 80px}
 
-/* герой */
-.hero{
-  position:relative;overflow:hidden;border-radius:24px;
+.hero{position:relative;overflow:hidden;border-radius:24px;
   border:1px solid rgba(96,165,250,.30);
   background:linear-gradient(180deg, rgba(16,27,46,.96), rgba(8,14,27,.96));
   box-shadow:0 0 0 1px rgba(59,130,246,.06), 0 30px 80px rgba(2,6,20,.7);
-  padding:42px 44px 34px;
-}
-.hero-glow{
-  position:absolute;inset:-1px;pointer-events:none;
-  background:radial-gradient(520px 260px at 78% 20%, rgba(59,130,246,.28), transparent 65%);
-}
+  padding:42px 44px 34px}
+.hero-glow{position:absolute;inset:-1px;pointer-events:none;
+  background:radial-gradient(520px 260px at 78% 20%, rgba(59,130,246,.28), transparent 65%)}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:800}
-.hero h1{margin:12px 0 26px;font-size:46px;line-height:1.04;font-weight:800;letter-spacing:-.02em;max-width:520px;position:relative;z-index:2}
+.hero h1{margin:12px 0 26px;font-size:46px;line-height:1.04;font-weight:800;
+  letter-spacing:-.02em;max-width:520px;position:relative;z-index:2}
 .hero-search{display:flex;gap:10px;max-width:620px;position:relative;z-index:2}
-.hero-search input{
-  flex:1;padding:16px 20px;font-size:15px;border-radius:13px;
+.hero-search input{flex:1;padding:16px 20px;font-size:15px;border-radius:13px;
   border:1px solid var(--line2);background:rgba(5,10,20,.8);
-  color:var(--txt);outline:none;transition:border-color .2s, box-shadow .2s;
-}
+  color:var(--txt);outline:none;transition:border-color .2s, box-shadow .2s}
 .hero-search input::placeholder{color:#5d6c87}
 .hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-.primary{
-  padding:16px 26px;border:0;border-radius:13px;cursor:pointer;
+.primary{padding:16px 26px;border:0;border-radius:13px;cursor:pointer;
   font-size:15px;font-weight:700;color:#fff;
   background:linear-gradient(180deg,#4b8dfa,#2563eb);
   box-shadow:0 8px 24px rgba(37,99,235,.35);
-  transition:filter .2s, transform .15s;
-}
+  transition:filter .2s, transform .15s}
 .primary:hover{filter:brightness(1.08)}
 .primary:active{transform:translateY(1px) scale(.995)}
-.check{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;color:var(--muted);cursor:pointer;position:relative;z-index:2}
+.check{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;
+  color:var(--muted);cursor:pointer;position:relative;z-index:2}
 .check input{width:16px;height:16px;accent-color:var(--accent)}
-.hero-foot{margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;color:#61708a;position:relative;z-index:2;flex-wrap:wrap}
-.hero-foot a{color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.5);transition:color .2s}
+.hero-foot{margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;
+  color:#61708a;position:relative;z-index:2;flex-wrap:wrap}
+.hero-foot a{color:var(--accent2);text-decoration:none;
+  border-bottom:1px dashed rgba(96,165,250,.5);transition:color .2s}
 .hero-foot a:hover{border-bottom-style:solid;color:#93c5fd}
 
-.compass{
-  position:absolute;right:84px;top:50%;width:200px;height:200px;margin-top:-100px;
+.compass{position:absolute;right:84px;top:50%;width:200px;height:200px;margin-top:-100px;
   border-radius:50%;border:1px solid rgba(96,165,250,.35);
   background:radial-gradient(circle at 50% 50%, rgba(59,130,246,.22), rgba(10,18,32,.02) 70%);
-  box-shadow:inset 0 0 40px rgba(59,130,246,.18);
-}
+  box-shadow:inset 0 0 40px rgba(59,130,246,.18)}
 .compass:before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(96,165,250,.30)}
 .compass:after{content:"";position:absolute;inset:52px;border-radius:50%;border:1px solid rgba(96,165,250,.45)}
-.compass span{
-  position:absolute;left:50%;top:50%;width:4px;height:96px;margin:-48px 0 0 -2px;
+.compass span{position:absolute;left:50%;top:50%;width:4px;height:96px;margin:-48px 0 0 -2px;
   background:linear-gradient(180deg, #93c5fd 0%, #3b82f6 55%, transparent 100%);
   border-radius:2px;transform-origin:50% 50%;
-  box-shadow:0 0 16px rgba(96,165,250,.6);
-  animation:spin 36s linear infinite;
-}
+  box-shadow:0 0 16px rgba(96,165,250,.6);animation:spin 36s linear infinite}
 @keyframes spin{from{transform:rotate(32deg)}to{transform:rotate(392deg)}}
 @media (max-width:1080px){ .compass{display:none} .hero h1{font-size:34px} }
 
+/* ПЕРЕКЛЮЧАТЕЛЬ ИСТОЧНИКОВ */
+.source-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:18px;padding:14px 18px;
+  background:rgba(11,18,32,.7);margin-bottom:16px;
+}
+.source-label{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#5b6a85;font-weight:800;
+}
+.source-switch{
+  display:inline-flex;background:rgba(15,26,44,.85);border:1px solid var(--line);
+  border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap;
+}
+.source-switch button{
+  border:0;background:transparent;color:var(--muted);font-size:13px;
+  padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  transition:background .18s,color .18s,transform .12s;
+}
+.source-switch button:hover{color:var(--txt);background:rgba(96,165,250,.08)}
+.source-switch button:active{transform:scale(.97)}
+.source-switch button.on{
+  background:linear-gradient(180deg,rgba(59,130,246,.32),rgba(37,99,235,.26));
+  color:#dbeafe;font-weight:600;
+  box-shadow:0 2px 10px rgba(37,99,235,.25);
+}
+.source-switch button[data-src="yandex"].on{
+  background:linear-gradient(180deg,rgba(59,130,246,.32),rgba(37,99,235,.26));
+}
+.source-switch button[data-src="2gis"].on{
+  background:linear-gradient(180deg,rgba(52,211,153,.28),rgba(16,185,129,.22));
+  color:#d1fae5;
+}
+.source-switch button[data-src="avito"].on{
+  background:linear-gradient(180deg,rgba(251,191,36,.28),rgba(217,119,6,.22));
+  color:#fde68a;
+}
+.source-counts{margin-left:auto;font-size:12px;color:var(--muted)}
+
 /* статистика */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.stat{
-  border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;
   background:linear-gradient(180deg, rgba(15,26,44,.75), rgba(10,18,32,.75));
-  transition:border-color .25s, transform .2s;
-}
+  transition:border-color .25s, transform .2s}
 .stat:hover{transform:translateY(-2px);border-color:var(--line2)}
 .stat b{display:block;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
-.stat.hl{border-color:rgba(96,165,250,.45);background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75))}
+.stat.hl{border-color:rgba(96,165,250,.45);
+  background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75))}
 .stat.hl b{color:var(--accent2)}
 
-.report{
-  font-size:12.5px;color:var(--muted);margin:2px 0 16px;
+.report{font-size:12.5px;color:var(--muted);margin:2px 0 16px;
   padding:10px 14px;border-radius:12px;border:1px dashed var(--line2);
-  background:rgba(10,18,32,.5);
-}
+  background:rgba(10,18,32,.5)}
 .report b{color:var(--txt)}
 .report .bad{color:var(--red)}
 
 /* фильтры */
-.filters{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(11,18,32,.7);margin-bottom:18px}
+.filters{border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+  background:rgba(11,18,32,.7);margin-bottom:18px}
 .filter-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
 .filter-row:last-child{margin-bottom:0;align-items:center;flex-wrap:wrap}
-.lbl{width:64px;flex:0 0 64px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5b6a85;font-weight:800;padding-top:7px}
+.lbl{width:64px;flex:0 0 64px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#5b6a85;font-weight:800;padding-top:7px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);
   background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;
-  transition:border-color .18s, color .18s, background .18s, transform .12s;
-}
+  transition:border-color .18s, color .18s, background .18s, transform .12s}
 .chip:hover{border-color:var(--line2);color:var(--txt)}
 .chip:active{transform:scale(.95)}
-.chip.on{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);color:#bfdbfe;font-weight:600}
-#q{
-  flex:1;min-width:220px;padding:10px 14px;border-radius:10px;
+.chip.on{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);
+  color:#bfdbfe;font-weight:600}
+#q{flex:1;min-width:220px;padding:10px 14px;border-radius:10px;
   border:1px solid var(--line);background:rgba(5,10,20,.7);
-  color:var(--txt);font-size:13px;outline:none;transition:border-color .2s, box-shadow .2s;
-}
+  color:var(--txt);font-size:13px;outline:none;transition:border-color .2s, box-shadow .2s}
 #q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-select{
-  padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;transition:border-color .2s;
-}
+select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;
+  transition:border-color .2s}
 select:focus{border-color:var(--accent)}
 .count{margin-left:auto;font-size:12px;color:var(--muted)}
 
 /* карточки */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-.card{
-  border:1px solid var(--line);border-radius:18px;padding:18px;
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;
   background:linear-gradient(180deg, rgba(16,27,46,.9), rgba(9,16,29,.95));
   display:flex;flex-direction:column;gap:10px;
   transition:border-color .2s, transform .2s, box-shadow .2s;
-  animation:cardIn .4s cubic-bezier(.2,.7,.2,1) both;
-}
+  animation:cardIn .4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.card:hover{border-color:rgba(96,165,250,.45);transform:translateY(-2px);box-shadow:0 18px 50px rgba(2,6,20,.45)}
+.card:hover{border-color:rgba(96,165,250,.45);transform:translateY(-2px);
+  box-shadow:0 18px 50px rgba(2,6,20,.45)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cat{
-  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+.cat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
   padding:8px 11px;border-radius:11px;background:rgba(59,130,246,.10);
   border:1px solid rgba(96,165,250,.25);color:#cfe0ff;max-width:75%;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cat i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
   background:linear-gradient(135deg,#60a5fa,#2563eb);color:#0b1220;font-size:11px}
 .src{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -191,26 +206,29 @@ select:focus{border-color:var(--accent)}
 .phone.empty{font-size:12.5px;color:#5b6a85;font-weight:400}
 .score-row{display:flex;align-items:center;gap:10px}
 .bar{flex:1;height:6px;border-radius:99px;background:#182339;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--green);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green);
+  transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .bar.mid i{background:var(--yellow)}
 .bar.low i{background:var(--red)}
 .score-row b{font-size:12.5px;font-weight:800;color:var(--green)}
 .bar.mid + b{color:var(--yellow)}
 .why{margin:0;font-size:11.5px;line-height:1.5;color:#62718a;min-height:32px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.badge{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted)}
 .badge.hot{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.10)}
 .badge.nosite{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions a{
-  flex:1;min-width:110px;text-align:center;padding:10px 12px;border-radius:11px;
+.actions a{flex:1;min-width:110px;text-align:center;padding:10px 12px;border-radius:11px;
   border:1px solid var(--line2);color:var(--txt);font-size:12.5px;text-decoration:none;
   background:rgba(15,26,44,.7);
-  transition:border-color .2s, color .2s, background .2s, transform .12s;
-}
+  transition:border-color .2s, color .2s, background .2s, transform .12s}
 .actions a:hover{border-color:var(--accent);color:var(--accent2)}
 .actions a:active{transform:translateY(1px)}
-.actions a.avito{border-color:rgba(96,165,250,.55);color:#bfdbfe;background:rgba(59,130,246,.14);font-weight:600}
+.actions a.map{border-color:rgba(96,165,250,.55);color:#bfdbfe;
+  background:rgba(59,130,246,.14);font-weight:600}
+.actions a.map.gis{border-color:rgba(52,211,153,.55);color:#d1fae5;
+  background:rgba(16,185,129,.14)}
 .card select{margin-top:auto}
 .card.wrote{border-color:rgba(251,191,36,.35)}
 .card.replied{border-color:rgba(52,211,153,.35)}
@@ -229,13 +247,14 @@ select:focus{border-color:var(--accent)}
   .hero h1{font-size:30px}
   .filter-row{flex-direction:column;gap:8px}
   .lbl{width:auto;padding-top:0}
+  .source-counts{margin-left:0;width:100%}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar" id="topbar">
-  <div class="brand"><span class="dot"></span> Лид-поиск <em>· Авито</em></div>
+  <div class="brand"><span class="dot"></span> Лид-поиск <em>· карты</em></div>
   <nav class="tabs" id="tabs">
     <a data-sec="all" class="on">Лиды</a>
     <a data-sec="new">Новые</a>
@@ -253,7 +272,7 @@ select:focus{border-color:var(--accent)}
 
   <section class="hero">
     <div class="hero-glow"></div>
-    <div class="eyebrow">Поиск компаний · Авито</div>
+    <div class="eyebrow">Поиск компаний · Яндекс.Карты · 2ГИС</div>
     <h1>Клиенты в вашем городе</h1>
     <div class="hero-search">
       <input id="hero-city" placeholder="Город, например Екатеринбург">
@@ -264,10 +283,21 @@ select:focus{border-color:var(--accent)}
     </label>
     <div class="hero-foot">
       <span>Данные: <b>data/companies.json</b></span>
-      <a id="avito-search" href="https://www.avito.ru/" target="_blank" rel="noopener">Искать на Авито ↗</a>
+      <a id="map-search" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Искать на карте ↗</a>
     </div>
     <div class="compass"><span></span></div>
   </section>
+
+  <div class="source-bar">
+    <span class="source-label">Источник</span>
+    <div class="source-switch" id="source-switch">
+      <button data-src="all" class="on">Все</button>
+      <button data-src="yandex">Яндекс.Карты</button>
+      <button data-src="2gis">2ГИС</button>
+      <button data-src="avito">Авито</button>
+    </div>
+    <span class="source-counts" id="source-counts"></span>
+  </div>
 
   <section class="stats">
     <div class="stat hl"><b id="s-all">0</b><span>всего лидов</span></div>
@@ -286,10 +316,6 @@ select:focus{border-color:var(--accent)}
     <div class="filter-row">
       <span class="lbl">Ниша</span>
       <div class="chips" id="f-niche"></div>
-    </div>
-    <div class="filter-row">
-      <span class="lbl">Источник</span>
-      <div class="chips" id="f-source"></div>
     </div>
     <div class="filter-row">
       <input id="q" placeholder="Поиск по названию, телефону, адресу…">
@@ -316,29 +342,29 @@ select:focus{border-color:var(--accent)}
 const MOCK = [
   {id:"demo-1", name:"Студия красоты Марины Андреевой", city:"Екатеринбург",
    address:"Московская улица", phone:"+7 343 206-52-00", niche:"Красота и здоровье",
-   source:"avito", site:"", url:"", score:80, why:["сайта нет","телефон есть","адрес есть"]},
+   source:"yandex", site:"", url:"", score:80, why:["сайта нет","телефон есть","адрес есть"]},
   {id:"demo-2", name:"Bon Salon", city:"Екатеринбург", address:"улица Горького",
-   phone:"+7 900 201-27-01", niche:"Красота и здоровье", source:"avito", site:"",
+   phone:"+7 900 201-27-01", niche:"Красота и здоровье", source:"2gis", site:"",
    url:"", score:80, why:["сайта нет","телефон есть"]},
   {id:"demo-3", name:"Абрис", city:"Екатеринбург", address:"Складской проезд",
-   phone:"+7 962 341-67-77", niche:"Автосервис", source:"avito", site:"",
+   phone:"+7 962 341-67-77", niche:"Автосервис", source:"yandex", site:"",
    url:"", score:70, why:["сайта нет","телефон есть"]},
   {id:"demo-4", name:"Кофе 18+", city:"Екатеринбург", address:"улица Крауля",
-   phone:"+7 343 231-57-17", niche:"Общепит", source:"avito", site:"",
+   phone:"+7 343 231-57-17", niche:"Общепит", source:"2gis", site:"",
    url:"", score:70, why:["сайта нет","телефон есть"]},
   {id:"demo-5", name:"ПотолкиПро", city:"Москва", address:"улица Складочная, 12",
    phone:"+7 495 120-44-90", niche:"Натяжные потолки", source:"avito",
    site:"potolki-pro.ru", url:"", score:52, why:["телефон есть"]}
 ];
 
-const LS_STATUS = "rko_status_v3";
+const LS_STATUS = "rko_status_v4";
 let statuses = {};
 try { statuses = JSON.parse(localStorage.getItem(LS_STATUS) || "{}"); } catch(e) { statuses = {}; }
 
 let DATA = MOCK;
 let REPORT = null;
 let state = {
-  sec:"all", city:"Все", niche:"Все", source:"Все",
+  sec:"all", city:"Все", niche:"Все", source:"all",
   sort:"score", statusFilter:"all", q:"", onlyNoSite:true
 };
 
@@ -351,33 +377,25 @@ function saveStatus(id, val){
   try { localStorage.setItem(LS_STATUS, JSON.stringify(statuses)); } catch(e){}
 }
 
-/* ---------- плавный переход между состояниями (работает везде) ---------- */
+/* ---------- мягкий переход ---------- */
 let softTimer = null;
-
 function softUpdate(applyFn){
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce){ applyFn(); return; }
-
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches){ applyFn(); return; }
   const regions = [
     document.getElementById("grid"),
     document.querySelector(".filters"),
     document.querySelector(".stats")
   ].filter(Boolean);
-
   regions.forEach(r => {
     r.style.transition = "opacity .14s cubic-bezier(.2,.7,.2,1), transform .14s cubic-bezier(.2,.7,.2,1)";
     r.style.opacity = ".35";
     r.style.transform = "translateY(5px)";
   });
-
   clearTimeout(softTimer);
   softTimer = setTimeout(() => {
     applyFn();
     requestAnimationFrame(() => {
-      regions.forEach(r => {
-        r.style.opacity = "1";
-        r.style.transform = "none";
-      });
+      regions.forEach(r => { r.style.opacity = "1"; r.style.transform = "none"; });
     });
   }, 150);
 }
@@ -416,21 +434,18 @@ function whyText(c){
 }
 const srcLabel = s => ({avito:"Авито", yandex:"Яндекс", "2gis":"2ГИС"}[s] || s || "—");
 
-function avitoSearchUrl(c){
-  const q = [c.name, c.city].filter(Boolean).join(" ");
-  return "https://www.avito.ru/all?q=" + encodeURIComponent(q.trim());
-}
-function realUrl(c){
+function mapLink(c){
   const u = (c.url || "").trim();
-  if (!/^https?:\/\//i.test(u)) return "";
-  if (/^https?:\/\/(www\.)?avito\.ru\/?$/i.test(u)) return "";
-  return u;
+  if (/^https?:\/\//i.test(u)) return u;
+  const q = [c.name, c.city].filter(Boolean).join(" ");
+  if (c.source === "2gis") return "https://2gis.ru/search/" + encodeURIComponent(q);
+  if (c.source === "avito") return "https://www.avito.ru/all?q=" + encodeURIComponent(q);
+  return "https://yandex.ru/maps/?text=" + encodeURIComponent(q);
 }
 
 const uniq = arr => [...new Set(arr)].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ru"));
 const cities = () => uniq(DATA.map(x => x.city || "—"));
 const niches = () => uniq(DATA.map(x => x.niche || "—"));
-const sources = () => uniq(DATA.map(x => x.source || "—"));
 
 function chip(label, val, cur, cb){
   const b = document.createElement("button");
@@ -457,14 +472,6 @@ function renderFilters(){
       v => softUpdate(() => { state.niche = v; render(); }))
   ));
 
-  const sBox = $("#f-source"); sBox.innerHTML = "";
-  sBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.source,
-    v => softUpdate(() => { state.source = v; render(); })));
-  sources().forEach(s => sBox.appendChild(
-    chip(`${srcLabel(s)} (${DATA.filter(x => (x.source || "—") === s).length})`, s, state.source,
-      v => softUpdate(() => { state.source = v; render(); }))
-  ));
-
   const heroCity = $("#hero-city");
   if (heroCity && state.city !== "Все" && heroCity.value.trim() !== state.city) heroCity.value = state.city;
 }
@@ -472,9 +479,9 @@ function renderFilters(){
 function filtered(){
   let arr = DATA.slice();
   if (state.onlyNoSite) arr = arr.filter(c => !c.site);
+  if (state.source !== "all") arr = arr.filter(c => (c.source || "") === state.source);
   if (state.city !== "Все") arr = arr.filter(c => c.city === state.city);
   if (state.niche !== "Все") arr = arr.filter(c => c.niche === state.niche);
-  if (state.source !== "Все") arr = arr.filter(c => (c.source || "—") === state.source);
   if (state.statusFilter !== "all") arr = arr.filter(c => st(c.id) === state.statusFilter);
   if (state.sec !== "all") arr = arr.filter(c => st(c.id) === state.sec);
   if (state.q){
@@ -497,9 +504,10 @@ function card(c, i){
   el.className = "card " + status;
   el.style.animationDelay = (Math.min(i, 12) * 26) + "ms";
 
-  const url = realUrl(c);
-  const link = url || avitoSearchUrl(c);
-  const linkLabel = url ? "Открыть на Авито ↗" : "Найти на Авито ↗";
+  const link = mapLink(c);
+  const isGis = (c.source === "2gis");
+  const label = c.source === "avito" ? "Открыть на Авито ↗"
+              : (isGis ? "Открыть в 2ГИС ↗" : "Открыть на карте ↗");
 
   const phoneHtml = c.phone
     ? `<div class="phone">${esc(c.phone)}</div>`
@@ -523,7 +531,7 @@ function card(c, i){
       ${c.site ? `<span class="badge">сайт: ${esc(c.site)}</span>` : `<span class="badge nosite">Сайт не указан</span>`}
     </div>
     <div class="actions">
-      <a class="avito" href="${esc(link)}" target="_blank" rel="noopener">${linkLabel}</a>
+      <a class="map ${isGis ? "gis" : ""}" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>
       ${c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g,""))}">Позвонить</a>` : ""}
       ${c.site ? `<a href="https://${esc(c.site)}" target="_blank" rel="noopener">Сайт</a>` : ""}
     </div>
@@ -548,6 +556,12 @@ function renderStats(){
   animateNum($("#s-replied"), cnt("replied"));
 }
 
+function renderSourceCounts(){
+  const by = s => DATA.filter(c => (c.source || "") === s).length;
+  $("#source-counts").textContent =
+    `Яндекс: ${by("yandex")} · 2ГИС: ${by("2gis")} · Авито: ${by("avito")}`;
+}
+
 function renderReport(){
   const box = $("#report");
   if (!REPORT){
@@ -565,6 +579,7 @@ function renderReport(){
 function render(){
   renderStats();
   renderFilters();
+  renderSourceCounts();
   renderReport();
   const arr = filtered();
   $("#count").textContent = `Найдено ${arr.length} из ${DATA.length}`;
@@ -572,11 +587,21 @@ function render(){
   const grid = $("#grid");
   grid.innerHTML = "";
   if (!arr.length){
-    grid.innerHTML = `<div style="color:#8391a8;font-size:14px">Ничего не найдено — смени фильтры.</div>`;
+    grid.innerHTML = `<div style="color:#8391a8;font-size:14px">Ничего не найдено — смени фильтры или источник.</div>`;
     return;
   }
   arr.forEach((c, i) => grid.appendChild(card(c, i)));
 }
+
+/* переключатель источника */
+document.querySelectorAll("#source-switch button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#source-switch button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    softUpdate(() => { state.source = b.dataset.src; render(); });
+    updateMapSearch();
+  };
+});
 
 document.querySelectorAll("#tabs a").forEach(a => {
   a.onclick = () => {
@@ -603,19 +628,21 @@ $("#hero-go").onclick = () => {
     state.niche = "Все";
     render();
   });
-  updateAvitoSearch();
+  updateMapSearch();
 };
 $("#hero-city").onkeydown = e => { if (e.key === "Enter") $("#hero-go").click(); };
-$("#hero-city").oninput = updateAvitoSearch;
+$("#hero-city").oninput = updateMapSearch;
 
-function updateAvitoSearch(){
+function updateMapSearch(){
   const city = ($("#hero-city").value || "").trim();
   const parts = [];
   if (city) parts.push(city);
   if (state.niche !== "Все") parts.push(state.niche);
   const q = parts.join(" ").trim();
-  const a = $("#avito-search");
-  a.href = q ? "https://www.avito.ru/all?q=" + encodeURIComponent(q) : "https://www.avito.ru/";
+  const a = $("#map-search");
+  if (state.source === "2gis") a.href = q ? "https://2gis.ru/search/" + encodeURIComponent(q) : "https://2gis.ru/";
+  else if (state.source === "avito") a.href = q ? "https://www.avito.ru/all?q=" + encodeURIComponent(q) : "https://www.avito.ru/";
+  else a.href = q ? "https://yandex.ru/maps/?text=" + encodeURIComponent(q) : "https://yandex.ru/maps/";
 }
 
 $("#btn-refresh").onclick = () => loadData();
@@ -648,7 +675,7 @@ async function loadData(){
     if (r2.ok) REPORT = await r2.json();
   } catch(e){ REPORT = null; }
   softUpdate(() => render());
-  updateAvitoSearch();
+  updateMapSearch();
 }
 
 const topbar = document.getElementById("topbar");
