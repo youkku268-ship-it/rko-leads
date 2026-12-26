@@ -94,6 +94,9 @@ class Blocked(Exception):
     """Авито вернул капчу / 403 — дальше идти смысла нет."""
 
 
+# ============================ URL / запросы ============================
+
+
 def city_slug(city: str) -> str:
     return CITY_SLUGS.get(city.strip().lower(), "all")
 
@@ -161,6 +164,9 @@ class AvitoClient:
         raise Blocked(f"не достучались: {last_err}")
 
 
+# ============================ Разбор разметки ============================
+
+
 def extract_initial_data(html: str):
     """Достаёт window.__initialData__ (JSON с объявлениями)."""
     patterns = [
@@ -222,6 +228,51 @@ def detect_site(text: str) -> str:
     return ""
 
 
+def resolve_url(it: dict) -> str:
+    """Достаёт абсолютную ссылку на объявление Авито из разных мест разметки."""
+    candidates = []
+
+    def push(v):
+        if isinstance(v, str) and v.strip():
+            candidates.append(v.strip())
+
+    for k in ("url", "urlPath", "href", "link"):
+        push(it.get(k))
+
+    for k in ("iva", "links", "link", "share"):
+        sub = it.get(k)
+        if isinstance(sub, dict):
+            for kk in ("url", "urlPath", "href", "link"):
+                push(sub.get(kk))
+
+    def walk(o, depth=0):
+        if depth > 5:
+            return
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ("url", "urlPath", "href") and isinstance(v, str):
+                    push(v)
+                else:
+                    walk(v, depth + 1)
+        elif isinstance(o, list):
+            for v in o[:15]:
+                walk(v, depth + 1)
+
+    walk(it)
+
+    for c in candidates:
+        if c.startswith("http"):
+            if "avito.ru" in c and c.rstrip("/") != "https://www.avito.ru":
+                return c
+        elif c.startswith("/"):
+            if c.strip() == "/":
+                continue
+            return "https://www.avito.ru" + c
+        elif c.startswith("www.avito.ru"):
+            return "https://" + c
+    return ""
+
+
 def score_company(c: dict):
     s = 40
     why = []
@@ -250,11 +301,11 @@ def stable_id(url: str) -> str:
 
 
 def item_to_company(it: dict, city: str, query: str):
-    url = it.get("url") or ""
-    if isinstance(url, str) and url.startswith("/"):
-        url = "https://www.avito.ru" + url
+    url = resolve_url(it)
     if not url:
-        return None
+        raw_id = it.get("id")
+        if raw_id:
+            url = f"https://www.avito.ru/{city_slug(city)}/{raw_id}"
 
     title = (it.get("title") or "").strip()
     seller = it.get("sellerInfo") if isinstance(it.get("sellerInfo"), dict) else {}
@@ -293,7 +344,7 @@ def item_to_company(it: dict, city: str, query: str):
             posted = ""
 
     c = {
-        "id": stable_id(url),
+        "id": stable_id(url or f"{name}|{city}|{phone}"),
         "name": name,
         "city": city,
         "address": address,
@@ -321,6 +372,9 @@ def parse_listing(html: str, city: str, query: str) -> list:
         if c:
             out.append(c)
     return out
+
+
+# ============================ Сохранение / склейка ============================
 
 
 def norm_key(c: dict) -> str:
@@ -372,6 +426,9 @@ def merge_save(new_items: list):
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return result, added
+
+
+# ============================ Основной цикл ============================
 
 
 def run(cfg: dict, proxy=None):
