@@ -81,12 +81,16 @@ IGNORE_DOMAINS = {
     "instagram.com", "youtube.com", "telegram.org",
 }
 
+# объявление Авито всегда заканчивается на числовой ID
+LISTING_RE = re.compile(r"[-_/](\d{6,})$")
+
 DEFAULT_CONFIG = {
     "cities": ["Екатеринбург"],
     "queries": ["натяжные потолки", "автосервис"],
     "pages": 1,
     "delay": [3, 8],
     "max_requests": 6,
+    "only_no_site": True,
 }
 
 
@@ -228,48 +232,67 @@ def detect_site(text: str) -> str:
     return ""
 
 
+def is_listing_url(u: str) -> bool:
+    """Ссылка именно на объявление, а не на категорию/поиск."""
+    if not u:
+        return False
+    low = u.lower()
+    if "avito.ru" not in low:
+        return False
+    if "/all" in low:
+        return False
+    if "?" in low and ("q=" in low or "p=" in low):
+        return False
+    path = low.split("?")[0].rstrip("/")
+    return bool(LISTING_RE.search(path))
+
+
 def resolve_url(it: dict) -> str:
-    """Достаёт абсолютную ссылку на объявление Авито из разных мест разметки."""
-    candidates = []
+    """Ищет абсолютную ссылку на объявление в разных местах разметки."""
 
-    def push(v):
-        if isinstance(v, str) and v.strip():
-            candidates.append(v.strip())
+    def norm(v):
+        if not isinstance(v, str):
+            return ""
+        s = v.strip()
+        if not s:
+            return ""
+        if s.startswith("//"):
+            return "https:" + s
+        if s.startswith("/"):
+            return "https://www.avito.ru" + s
+        if s.startswith("www.avito.ru"):
+            return "https://" + s
+        if s.startswith("http"):
+            return s
+        return ""
 
-    for k in ("url", "urlPath", "href", "link"):
-        push(it.get(k))
+    fields = ("url", "urlPath", "href", "link")
+    cands = [norm(it.get(k)) for k in fields]
 
     for k in ("iva", "links", "link", "share"):
         sub = it.get(k)
         if isinstance(sub, dict):
-            for kk in ("url", "urlPath", "href", "link"):
-                push(sub.get(kk))
+            for kk in fields:
+                cands.append(norm(sub.get(kk)))
 
     def walk(o, depth=0):
-        if depth > 5:
+        if depth > 4:
             return
         if isinstance(o, dict):
             for k, v in o.items():
-                if k in ("url", "urlPath", "href") and isinstance(v, str):
-                    push(v)
+                if k in fields:
+                    cands.append(norm(v))
                 else:
                     walk(v, depth + 1)
         elif isinstance(o, list):
-            for v in o[:15]:
+            for v in o[:12]:
                 walk(v, depth + 1)
 
     walk(it)
 
-    for c in candidates:
-        if c.startswith("http"):
-            if "avito.ru" in c and c.rstrip("/") != "https://www.avito.ru":
-                return c
-        elif c.startswith("/"):
-            if c.strip() == "/":
-                continue
-            return "https://www.avito.ru" + c
-        elif c.startswith("www.avito.ru"):
-            return "https://" + c
+    for c in cands:
+        if is_listing_url(c):
+            return c
     return ""
 
 
@@ -302,10 +325,6 @@ def stable_id(url: str) -> str:
 
 def item_to_company(it: dict, city: str, query: str):
     url = resolve_url(it)
-    if not url:
-        raw_id = it.get("id")
-        if raw_id:
-            url = f"https://www.avito.ru/{city_slug(city)}/{raw_id}"
 
     title = (it.get("title") or "").strip()
     seller = it.get("sellerInfo") if isinstance(it.get("sellerInfo"), dict) else {}
@@ -369,8 +388,12 @@ def parse_listing(html: str, city: str, query: str) -> list:
     out = []
     for it in items_from(data):
         c = item_to_company(it, city, query)
-        if c:
-            out.append(c)
+        if not c:
+            continue
+        # без ссылки на объявление и без телефона это мусор
+        if not (c.get("url") or c.get("phone")):
+            continue
+        out.append(c)
     return out
 
 
@@ -437,6 +460,7 @@ def run(cfg: dict, proxy=None):
     pages = int(cfg.get("pages", 1))
     delay = cfg.get("delay") or [3, 8]
     max_requests = int(cfg.get("max_requests", 20))
+    only_no_site = bool(cfg.get("only_no_site", False))
 
     if len(delay) != 2:
         delay = [3, 8]
@@ -452,7 +476,7 @@ def run(cfg: dict, proxy=None):
     reason = ""
 
     targets = [(c, q, p) for c in cities for q in queries for p in range(1, pages + 1)]
-    print(f"[i] задач: {len(targets)}, лимит запросов: {max_requests}")
+    print(f"[i] задач: {len(targets)}, лимит запросов: {max_requests}, only_no_site={only_no_site}")
 
     for city, query, page in targets:
         if blocked:
@@ -475,6 +499,10 @@ def run(cfg: dict, proxy=None):
 
         requests_done += 1
         items = parse_listing(html, city, query)
+
+        if only_no_site:
+            items = [c for c in items if not c.get("site")]
+
         print(f"    +{len(items)} объявлений")
         collected.extend(items)
 
@@ -490,6 +518,7 @@ def run(cfg: dict, proxy=None):
         "total": len(result),
         "blocked": blocked,
         "stopped_reason": reason,
+        "only_no_site": only_no_site,
         "by_city": dict(Counter(str(x.get("city", "?")) for x in result)),
         "by_niche": dict(
             Counter(str(x.get("niche", "?")) for x in result).most_common(15)
@@ -524,6 +553,7 @@ def main():
             "pages": args.pages or 1,
             "delay": [3, 8],
             "max_requests": 10,
+            "only_no_site": True,
         }
     else:
         path = ROOT / args.config
