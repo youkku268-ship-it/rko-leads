@@ -1,0 +1,65 @@
+name: parse-leads
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parse-leads
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Зависимости
+        run: pip install requests
+
+      - name: Собрать Яндекс и 2ГИС
+        env:
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+          TWO_GIS_KEY: ${{ secrets.TWO_GIS_KEY }}
+        run: python parser_maps.py --config queries.json
+
+      - name: Собрать Авито (выключено по умолчанию)
+        if: ${{ vars.AVITO_ENABLED == 'true' }}
+        continue-on-error: true
+        env:
+          AVITO_PROXY: ${{ secrets.AVITO_PROXY }}
+        run: python parser_avito.py --config queries.json
+
+      - name: Показать отчёт
+        run: cat data/report.json || true
+
+      - name: Сохранить изменения
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/companies.json data/report.json
+          if git diff --cached --quiet; then
+            echo "нет изменений"
+          else
+            git commit -m "auto: update leads"
+            git push
+          fi
+
+      - name: Артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leads
+          path: data/
