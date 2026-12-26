@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Парсер Авито → data/companies.json + data/report.json
-
-Запуск через конфиг:
-    python parser_avito.py --config queries.json
-
-Одиночный запрос:
-    python parser_avito.py "натяжные потолки" --city Екатеринбург --pages 1
-"""
+"""Парсер Авито → data/companies.json + data/report.json + data/debug.json"""
 
 from __future__ import annotations
 
@@ -27,6 +20,7 @@ import requests
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "companies.json"
 REPORT_FILE = ROOT / "data" / "report.json"
+DEBUG_FILE = ROOT / "data" / "debug.json"
 
 UA_POOL = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -81,8 +75,8 @@ IGNORE_DOMAINS = {
     "instagram.com", "youtube.com", "telegram.org",
 }
 
-# объявление Авито всегда заканчивается на числовой ID
-LISTING_RE = re.compile(r"[-_/](\d{6,})$")
+# у объявления Авито ссылка всегда кончается на -1234567890 или _1234567890
+LISTING_TAIL_RE = re.compile(r"[-_](\d{6,})$")
 
 DEFAULT_CONFIG = {
     "cities": ["Екатеринбург"],
@@ -91,6 +85,15 @@ DEFAULT_CONFIG = {
     "delay": [3, 8],
     "max_requests": 6,
     "only_no_site": True,
+    "debug": True,
+}
+
+# сюда складываем образец объявления для разбора
+_DEBUG = {
+    "raw_item": None,
+    "links_found": 0,
+    "links_sample": [],
+    "items_total": 0,
 }
 
 
@@ -172,7 +175,6 @@ class AvitoClient:
 
 
 def extract_initial_data(html: str):
-    """Достаёт window.__initialData__ (JSON с объявлениями)."""
     patterns = [
         r'window\.__initialData__\s*=\s*"([^"]*)"',
         r"window\.__initialData__\s*=\s*'([^']*)'",
@@ -197,12 +199,32 @@ def extract_initial_data(html: str):
     return None
 
 
+def normalize_item(it):
+    """Иногда Авито заворачивает объявление в {'type':..,'value':{...}}."""
+    if not isinstance(it, dict):
+        return None
+    if "title" not in it and isinstance(it.get("value"), dict):
+        v = it["value"]
+        if any(k in v for k in ("title", "url", "urlPath", "id")):
+            merged = dict(v)
+            for k in ("id", "category", "location", "sellerInfo"):
+                if k in it and k not in merged:
+                    merged[k] = it[k]
+            return merged
+    return it
+
+
 def items_from(data) -> list:
     cat = (data or {}).get("catalog") or {}
     items = cat.get("items") or []
     if isinstance(items, dict):
         items = list(items.values())
-    return [x for x in items if isinstance(x, dict)]
+    out = []
+    for x in items:
+        n = normalize_item(x)
+        if isinstance(n, dict):
+            out.append(n)
+    return out
 
 
 def find_phones(obj, acc=None):
@@ -232,67 +254,91 @@ def detect_site(text: str) -> str:
     return ""
 
 
-def is_listing_url(u: str) -> bool:
-    """Ссылка именно на объявление, а не на категорию/поиск."""
-    if not u:
-        return False
-    low = u.lower()
-    if "avito.ru" not in low:
-        return False
-    if "/all" in low:
-        return False
-    if "?" in low and ("q=" in low or "p=" in low):
-        return False
-    path = low.split("?")[0].rstrip("/")
-    return bool(LISTING_RE.search(path))
-
-
-def resolve_url(it: dict) -> str:
-    """Ищет абсолютную ссылку на объявление в разных местах разметки."""
-
-    def norm(v):
-        if not isinstance(v, str):
-            return ""
-        s = v.strip()
-        if not s:
-            return ""
-        if s.startswith("//"):
-            return "https:" + s
-        if s.startswith("/"):
-            return "https://www.avito.ru" + s
-        if s.startswith("www.avito.ru"):
-            return "https://" + s
-        if s.startswith("http"):
-            return s
+def abs_url(v) -> str:
+    if not isinstance(v, str):
         return ""
+    s = v.strip().replace("\\/", "/")
+    if not s:
+        return ""
+    if s.startswith("//"):
+        return "https:" + s
+    if s.startswith("/"):
+        return "https://www.avito.ru" + s
+    if s.startswith("www.avito.ru"):
+        return "https://" + s
+    if s.startswith("http"):
+        return s
+    return ""
 
-    fields = ("url", "urlPath", "href", "link")
-    cands = [norm(it.get(k)) for k in fields]
+
+def listing_id_from_url(u: str) -> str:
+    """Возвращает числовой ID объявления, если ссылка ведёт на объявление."""
+    if not u:
+        return ""
+    path = u.split("?")[0].split("#")[0].rstrip("/")
+    m = LISTING_TAIL_RE.search(path)
+    return m.group(1) if m else ""
+
+
+def collect_listing_links(html: str) -> dict:
+    """Ищет по всему HTML пары urlPath/url → ID объявления."""
+    links = {}
+    for m in re.finditer(r'"(?:urlPath|url|href)"\s*:\s*"((?:\\.|[^"\\])*)"', html):
+        u = abs_url(m.group(1))
+        if not u or "avito.ru" not in u:
+            continue
+        low = u.lower()
+        if "/all" in low:
+            continue
+        if "?" in low and ("q=" in low or "p=" in low):
+            continue
+        lid = listing_id_from_url(u)
+        if lid:
+            links.setdefault(lid, u)
+    return links
+
+
+def resolve_url(it: dict, links: dict | None = None) -> str:
+    cands = []
+
+    def push(v):
+        u = abs_url(v)
+        if u:
+            cands.append(u)
+
+    for k in ("url", "urlPath", "href", "link"):
+        push(it.get(k))
 
     for k in ("iva", "links", "link", "share"):
         sub = it.get(k)
         if isinstance(sub, dict):
-            for kk in fields:
-                cands.append(norm(sub.get(kk)))
+            for kk in ("url", "urlPath", "href", "link"):
+                push(sub.get(kk))
 
     def walk(o, depth=0):
-        if depth > 4:
+        if depth > 3:
             return
         if isinstance(o, dict):
             for k, v in o.items():
-                if k in fields:
-                    cands.append(norm(v))
+                if k in ("url", "urlPath", "href"):
+                    push(v)
                 else:
                     walk(v, depth + 1)
         elif isinstance(o, list):
-            for v in o[:12]:
+            for v in o[:10]:
                 walk(v, depth + 1)
 
     walk(it)
 
-    for c in cands:
-        if is_listing_url(c):
-            return c
+    for u in cands:
+        if listing_id_from_url(u):
+            return u
+
+    if links:
+        iid = str(it.get("id") or "")
+        if iid and iid in links:
+            return links[iid]
+
     return ""
 
 
@@ -323,8 +369,9 @@ def stable_id(url: str) -> str:
     return "avito-" + hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
 
 
-def item_to_company(it: dict, city: str, query: str):
-    url = resolve_url(it)
+def item_to_company(it: dict, city: str, query: str, links=None):
+    it = normalize_item(it) or it
+    url = resolve_url(it, links)
 
     title = (it.get("title") or "").strip()
     seller = it.get("sellerInfo") if isinstance(it.get("sellerInfo"), dict) else {}
@@ -381,20 +428,32 @@ def item_to_company(it: dict, city: str, query: str):
     return c
 
 
-def parse_listing(html: str, city: str, query: str) -> list:
+def parse_listing(html: str, city: str, query: str):
     data = extract_initial_data(html)
     if not data:
-        return []
-    out = []
-    for it in items_from(data):
-        c = item_to_company(it, city, query)
+        return [], 0
+
+    links = collect_listing_links(html)
+    _DEBUG["links_found"] += len(links)
+    if links and not _DEBUG["links_sample"]:
+        _DEBUG["links_sample"] = list(links.values())[:5]
+
+    raw = items_from(data)
+    _DEBUG["items_total"] += len(raw)
+    if raw and _DEBUG["raw_item"] is None:
+        _DEBUG["raw_item"] = raw[0]
+
+    out, skipped = [], 0
+    for it in raw:
+        c = item_to_company(it, city, query, links)
         if not c:
+            skipped += 1
             continue
-        # без ссылки на объявление и без телефона это мусор
         if not (c.get("url") or c.get("phone")):
+            skipped += 1
             continue
         out.append(c)
-    return out
+    return out, skipped
 
 
 # ============================ Сохранение / склейка ============================
@@ -471,12 +530,13 @@ def run(cfg: dict, proxy=None):
     )
 
     collected = []
+    skipped_total = 0
     requests_done = 0
     blocked = False
     reason = ""
 
     targets = [(c, q, p) for c in cities for q in queries for p in range(1, pages + 1)]
-    print(f"[i] задач: {len(targets)}, лимит запросов: {max_requests}, only_no_site={only_no_site}")
+    print(f"[i] задач: {len(targets)}, лимит: {max_requests}, only_no_site={only_no_site}")
 
     for city, query, page in targets:
         if blocked:
@@ -498,12 +558,13 @@ def run(cfg: dict, proxy=None):
             break
 
         requests_done += 1
-        items = parse_listing(html, city, query)
+        items, skipped = parse_listing(html, city, query)
+        skipped_total += skipped
 
         if only_no_site:
             items = [c for c in items if not c.get("site")]
 
-        print(f"    +{len(items)} объявлений")
+        print(f"    +{len(items)} объявлений (пропущено {skipped})")
         collected.extend(items)
 
         time.sleep(random.uniform(float(delay[0]), float(delay[1])))
@@ -514,26 +575,36 @@ def run(cfg: dict, proxy=None):
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "requests": requests_done,
         "collected": len(collected),
+        "skipped": skipped_total,
         "added": added,
         "total": len(result),
         "blocked": blocked,
         "stopped_reason": reason,
         "only_no_site": only_no_site,
+        "links_found": _DEBUG["links_found"],
         "by_city": dict(Counter(str(x.get("city", "?")) for x in result)),
-        "by_niche": dict(
-            Counter(str(x.get("niche", "?")) for x in result).most_common(15)
-        ),
+        "by_niche": dict(Counter(str(x.get("niche", "?")) for x in result).most_common(15)),
         "hot": sum(1 for x in result if int(x.get("score") or 0) >= 80),
     }
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_FILE.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if cfg.get("debug", True):
+        try:
+            DEBUG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            DEBUG_FILE.write_text(
+                json.dumps(_DEBUG, ensure_ascii=False, indent=2)[:200000],
+                encoding="utf-8",
+            )
+            print(f"[d] отладка → {DEBUG_FILE} (ссылок найдено: {_DEBUG['links_found']})")
+        except Exception as e:
+            print(f"[d] не смог записать debug: {e}")
 
     print("\n===== ИТОГ =====")
     print(f"запросов: {requests_done}")
-    print(f"собрано: {len(collected)}, новых: {added}, всего в базе: {len(result)}")
+    print(f"собрано: {len(collected)}, пропущено: {skipped_total}, новых: {added}, всего: {len(result)}")
     print(f"горячих (80+): {report['hot']}")
+    print(f"ссылок-объявлений найдено в разметке: {_DEBUG['links_found']}")
     print(f"блокировка: {blocked}" + (f" — {reason}" if reason else ""))
 
 
@@ -554,14 +625,12 @@ def main():
             "delay": [3, 8],
             "max_requests": 10,
             "only_no_site": True,
+            "debug": True,
         }
     else:
         path = ROOT / args.config
         if not path.exists():
-            path.write_text(
-                json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+            path.write_text(json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[i] создал конфиг {path}")
             cfg = DEFAULT_CONFIG
         else:
