@@ -1,61 +1,261 @@
-name: parse-leads
+#!/usr/bin/env python3
+"""OpenStreetMap (Overpass) → data/companies.json
 
-on:
-  schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
+Оптимизация: один запрос на город со всеми тегами сразу.
+Ключи не нужны.
+"""
 
-permissions:
-  contents: write
+from __future__ import annotations
 
-concurrency:
-  group: parse-leads
-  cancel-in-progress: false
+import hashlib
+import json
+import random
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
 
-jobs:
-  parse:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+import requests
 
-    steps:
-      - name: Забрать код
-        uses: actions/checkout@v4
+from parser_avito import REPORT_FILE, merge_save, score_company
 
-      - name: Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+CITY_COORDS = {
+    "москва": (55.7558, 37.6173),
+    "санкт-петербург": (59.9343, 30.3351),
+    "екатеринбург": (56.8389, 60.6057),
+    "челябинск": (55.1644, 61.4368),
+    "новосибирск": (55.0084, 82.9357),
+    "казань": (55.7963, 49.1088),
+    "нижний новгород": (56.3269, 44.0065),
+    "самара": (53.1959, 50.1002),
+    "ростов-на-дону": (47.2357, 39.7015),
+    "уфа": (54.7388, 55.9721),
+    "красноярск": (56.0153, 92.8932),
+    "пермь": (58.0105, 56.2502),
+    "воронеж": (51.6720, 39.1843),
+    "волгоград": (48.7080, 44.5133),
+    "омск": (54.9885, 73.3242),
+    "тюмень": (57.1530, 65.5343),
+    "сочи": (43.5855, 39.7231),
+    "калининград": (54.7104, 20.4522),
+    "краснодар": (45.0355, 38.9753),
+    "саратов": (51.5336, 45.9983),
+}
 
-      - name: Зависимости
-        run: pip install requests
+# все теги, по которым ищем (не зависит от queries.json)
+OSM_TAGS = [
+    ("amenity", "cafe"), ("shop", "bakery"), ("shop", "confectionery"),
+    ("shop", "pastry"), ("amenity", "fast_food"), ("shop", "hairdresser"),
+    ("shop", "beauty"), ("shop", "massage"), ("shop", "florist"),
+    ("amenity", "car_wash"), ("shop", "car_repair"), ("shop", "tyres"),
+    ("shop", "car_parts"), ("amenity", "dentist"), ("amenity", "veterinary"),
+    ("leisure", "fitness_centre"), ("shop", "furniture"), ("shop", "kitchen"),
+    ("shop", "doityourself"), ("shop", "hardware"), ("craft", "builder"),
+    ("office", "construction_company"), ("craft", "interior_work"),
+    ("shop", "cleaning"), ("office", "logistics"), ("office", "lawyer"),
+    ("office", "accountant"), ("office", "advertising_agency"),
+    ("shop", "copyshop"), ("craft", "printer"), ("craft", "carpenter"),
+    ("shop", "wholesale"), ("shop", "trade"), ("craft", "plumber"),
+    ("craft", "electrician"), ("shop", "mobile_phone"), ("shop", "clothes"),
+    ("shop", "shoes"), ("shop", "pet"), ("amenity", "restaurant"),
+    ("office", "company"), ("office", "it"),
+]
 
-      - name: Собрать OpenStreetMap
-        run: python parser_osm.py --config queries.json
+OVERPASS = "https://overpass-api.de/api/interpreter"
+UA = "rko-leads-parser/1.0 (github.com/youkku268-ship-it/rko-leads)"
 
-      - name: Собрать Яндекс и 2ГИС
-        env:
-          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
-          TWO_GIS_KEY: ${{ secrets.TWO_GIS_KEY }}
-        run: python parser_maps.py --config queries.json
 
-      - name: Показать отчёт
-        run: cat data/report.json || true
+def make_id(prefix: str, key: str) -> str:
+    return prefix + "-" + hashlib.md5(key.encode("utf-8")).hexdigest()[:10]
 
-      - name: Сохранить изменения
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/
-          if git diff --cached --quiet; then
-            echo "нет изменений"
-            exit 0
-          fi
-          git commit -m "auto: update leads"
-          git push
 
-      - name: Артефакт
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: leads
-          path: data/
+def norm_phone(raw: str) -> str:
+    if not raw:
+        return ""
+    digits = re.sub(r"\D", "", raw)
+    return raw.strip() if 10 <= len(digits) <= 15 else ""
+
+
+def norm_site(raw: str) -> str:
+    if not raw:
+        return ""
+    s = raw.strip().lower()
+    s = re.sub(r"^https?://", "", s)
+    s = s.split("/")[0]
+    if not s or "avito" in s or s in ("t.me", "vk.com", "wa.me", "instagram.com", "ok.ru"):
+        return ""
+    return s
+
+
+def build_city_query(bbox: str) -> str:
+    parts = []
+    for k, v in OSM_TAGS:
+        parts.append(f'node["{k}"="{v}"]({bbox});')
+        parts.append(f'way["{k}"="{v}"]({bbox});')
+    return f"[out:json][timeout:120];({''.join(parts)});out center tags;"
+
+
+def item_to_company(el: dict, city: str):
+    tags = el.get("tags") or {}
+    name = (tags.get("name") or tags.get("operator") or "").strip()
+    if not name:
+        return None
+
+    phone = norm_phone(
+        tags.get("phone") or tags.get("contact:phone") or tags.get("phone:mobile") or ""
+    )
+    site = norm_site(
+        tags.get("website") or tags.get("contact:website") or tags.get("url") or ""
+    )
+
+    street = tags.get("addr:street") or ""
+    house = tags.get("addr:housenumber") or ""
+    address = f"{street}, {house}".strip(", ").strip()
+    if not address:
+        address = tags.get("address") or ""
+
+    niche = (
+        tags.get("cuisine") or tags.get("shop") or tags.get("craft")
+        or tags.get("office") or tags.get("amenity") or tags.get("leisure")
+        or "Без ниши"
+    )
+
+    el_type = el.get("type", "node")
+    el_id = el.get("id")
+    url = f"https://www.openstreetmap.org/{el_type}/{el_id}" if el_id else ""
+
+    c = {
+        "id": make_id("osm", f"{name}|{city}|{phone}|{address}"),
+        "name": name[:120],
+        "city": city,
+        "address": address[:200],
+        "phone": phone[:40],
+        "niche": str(niche)[:80],
+        "source": "osm",
+        "site": site[:120],
+        "url": url,
+        "price": "",
+        "posted": "",
+        "images": 0,
+        "description": "",
+    }
+    c["score"], c["why"] = score_company(c)
+    return c
+
+
+def fetch_city(city: str, session, radius: float = 0.35) -> list:
+    coords = CITY_COORDS.get(city.strip().lower())
+    if not coords:
+        print(f"    [~] нет координат для {city}")
+        return []
+
+    lat, lon = coords
+    bbox = f"{lat - radius},{lon - radius},{lat + radius},{lon + radius}"
+    query = build_city_query(bbox)
+
+    try:
+        r = session.post(OVERPASS, data={"data": query}, timeout=180,
+                         headers={"User-Agent": UA})
+    except requests.RequestException as e:
+        print(f"    [~] osm сеть: {e}")
+        return []
+
+    if r.status_code != 200:
+        print(f"    [!] osm HTTP {r.status_code}: {r.text[:200]}")
+        return []
+
+    elements = (r.json() or {}).get("elements") or []
+    out = []
+    for el in elements:
+        c = item_to_company(el, city)
+        if c:
+            out.append(c)
+    return out
+
+
+def run(cfg: dict):
+    cities = cfg.get("cities") or []
+    delay = cfg.get("delay") or [2, 5]
+    only_no_site = bool(cfg.get("only_no_site", False))
+    max_requests = int(cfg.get("osm_max_requests", 8))
+
+    session = requests.Session()
+
+    collected = []
+    stats = {"osm": 0, "requests": 0, "skipped_site": 0, "cities_done": 0}
+    stopped = ""
+
+    for city in cities:
+        if stats["requests"] >= max_requests:
+            stopped = f"достигнут osm_max_requests={max_requests}"
+            print(f"[i] {stopped}")
+            break
+
+        print(f"[O] {city}")
+        t0 = time.time()
+        items = fetch_city(city, session)
+        stats["requests"] += 1
+        stats["cities_done"] += 1
+
+        if only_no_site:
+            before = len(items)
+            items = [c for c in items if not c.get("site")]
+            stats["skipped_site"] += before - len(items)
+
+        print(f"    +{len(items)} за {time.time() - t0:.0f}s")
+        collected.extend(items)
+        stats["osm"] += len(items)
+
+        time.sleep(random.uniform(float(delay[0]), float(delay[1])))
+
+    if not collected:
+        print("[!] OSM ничего не дал")
+        return
+
+    result, added = merge_save(collected)
+
+    report = {}
+    if REPORT_FILE.exists():
+        try:
+            report = json.loads(REPORT_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            report = {}
+
+    report["requests"] = int(report.get("requests", 0)) + stats["requests"]
+    report["collected"] = int(report.get("collected", 0)) + len(collected)
+    report["added"] = int(report.get("added", 0)) + added
+    report["total"] = len(result)
+    report["hot"] = sum(1 for x in result if int(x.get("score") or 0) >= 80)
+    report["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    report["osm"] = {
+        **stats,
+        "collected": len(collected),
+        "added": added,
+        "total_after": len(result),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    if stopped:
+        report["osm"]["stopped"] = stopped
+
+    REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print("\n===== OSM ИТОГ =====")
+    print(f"городов обработано: {stats['cities_done']}, собрано: {stats['osm']}, "
+          f"отсеяно по сайту: {stats['skipped_site']}, новых: {added}, всего: {len(result)}")
+
+
+def main():
+    import argparse
+
+    ap = argparse.ArgumentParser(description="OSM / Overpass парсер")
+    ap.add_argument("--config", default="queries.json")
+    args = ap.parse_args()
+
+    path = Path(__file__).resolve().parent / args.config
+    cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    run(cfg)
+
+
+if __name__ == "__main__":
+    main()
