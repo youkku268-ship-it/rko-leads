@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Яндекс.Карты + 2ГИС → data/companies.json (общий файл с Авито)
+"""Яндекс.Карты + 2ГИС → data/companies.json
 
 Ключи через переменные окружения:
     YANDEX_API_KEY  — Places API (поиск организаций)
     TWO_GIS_KEY     — Catalog API 3.0
 
-Если ключа нет — источник пропускается.
+Пагинация: берёт maps_pages страниц по maps_limit объектов.
 """
 
 from __future__ import annotations
@@ -95,13 +95,15 @@ def base_company(name, city, address, phone, niche, source, site, url, desc=""):
 # ============================ Яндекс.Карты ============================
 
 
-def fetch_yandex(query: str, city: str, key: str, session, limit: int = 50) -> list:
+def fetch_yandex_page(query: str, city: str, key: str, session,
+                      limit: int, skip: int) -> list:
     params = {
         "apikey": key,
         "text": query,
         "lang": "ru_RU",
         "type": "biz",
         "results": limit,
+        "skip": skip,
         "format": "json",
     }
     coords = CITY_COORDS.get(city.strip().lower())
@@ -131,9 +133,8 @@ def fetch_yandex(query: str, city: str, key: str, session, limit: int = 50) -> l
         if not name:
             continue
 
-        phones = cm.get("Phones") or []
         phone = ""
-        for p in phones:
+        for p in cm.get("Phones") or []:
             phone = norm_phone(p.get("formatted") or "")
             if phone:
                 break
@@ -157,15 +158,34 @@ def fetch_yandex(query: str, city: str, key: str, session, limit: int = 50) -> l
     return out
 
 
+def fetch_yandex(query, city, key, session, limit=50, pages=1) -> list:
+    total, seen = [], set()
+    for p in range(pages):
+        skip = p * limit
+        items = fetch_yandex_page(query, city, key, session, limit, skip)
+        if not items:
+            break
+        for c in items:
+            if c["id"] in seen:
+                continue
+            seen.add(c["id"])
+            total.append(c)
+        if len(items) < limit:
+            break
+    return total
+
+
 # ============================ 2ГИС ============================
 
 
-def fetch_2gis(query: str, city: str, key: str, session, limit: int = 30) -> list:
+def fetch_2gis_page(query: str, city: str, key: str, session,
+                    limit: int, page: int) -> list:
     params = {
         "q": f"{query} {city}",
         "key": key,
         "fields": "items.point,items.address,items.contact_groups,items.rubrics",
         "page_size": limit,
+        "page": page,
         "locale": "ru_RU",
     }
     try:
@@ -174,13 +194,16 @@ def fetch_2gis(query: str, city: str, key: str, session, limit: int = 30) -> lis
                         headers={"User-Agent": UA})
     except requests.RequestException as e:
         print(f"    [~] 2гис сеть: {e}")
-        return []
+        return [], 0
     if r.status_code != 200:
         print(f"    [!] 2гис HTTP {r.status_code}: {r.text[:200]}")
-        return []
+        return [], 0
 
     data = r.json() or {}
-    items = ((data.get("result") or {}).get("items") or [])
+    result = data.get("result") or {}
+    items = result.get("items") or []
+    total_found = int(result.get("total") or 0)
+
     out = []
     for it in items:
         name = it.get("name") or ""
@@ -208,7 +231,23 @@ def fetch_2gis(query: str, city: str, key: str, session, limit: int = 30) -> lis
             name=name, city=city, address=address, phone=phone,
             niche=niche or query, source="2gis", site=site, url=url,
         ))
-    return out
+    return out, total_found
+
+
+def fetch_2gis(query, city, key, session, limit=30, pages=1) -> list:
+    total, seen = [], set()
+    for p in range(1, pages + 1):
+        items, found = fetch_2gis_page(query, city, key, session, limit, p)
+        if not items:
+            break
+        for c in items:
+            if c["id"] in seen:
+                continue
+            seen.add(c["id"])
+            total.append(c)
+        if found and len(items) * p >= found:
+            break
+    return total
 
 
 # ============================ Основной цикл ============================
@@ -224,37 +263,47 @@ def run(cfg: dict):
 
     cities = cfg.get("cities") or []
     queries = cfg.get("queries") or []
-    delay = cfg.get("delay") or [3, 8]
+    delay = cfg.get("delay") or [2, 5]
     limit = int(cfg.get("maps_limit", 50))
+    pages = int(cfg.get("maps_pages", 1))
+    only_no_site = bool(cfg.get("only_no_site", False))
 
     session = requests.Session()
     session.headers["User-Agent"] = UA
 
     collected = []
-    stats = {"yandex": 0, "2gis": 0, "requests": 0}
+    stats = {"yandex": 0, "2gis": 0, "requests": 0, "skipped_site": 0}
 
     for city in cities:
         for query in queries:
             if yandex_key:
-                print(f"[Я] {city} · {query}")
-                items = fetch_yandex(query, city, yandex_key, session, limit)
+                print(f"[Я] {city} · {query} · стр.{pages}")
+                items = fetch_yandex(query, city, yandex_key, session, limit, pages)
+                if only_no_site:
+                    before = len(items)
+                    items = [c for c in items if not c.get("site")]
+                    stats["skipped_site"] += before - len(items)
                 print(f"    +{len(items)}")
                 collected.extend(items)
                 stats["yandex"] += len(items)
-                stats["requests"] += 1
+                stats["requests"] += pages
                 time.sleep(random.uniform(float(delay[0]) * 0.5, float(delay[1]) * 0.5))
 
             if gis_key:
-                print(f"[2] {city} · {query}")
-                items = fetch_2gis(query, city, gis_key, session, limit)
+                print(f"[2] {city} · {query} · стр.{pages}")
+                items = fetch_2gis(query, city, gis_key, session, limit, pages)
+                if only_no_site:
+                    before = len(items)
+                    items = [c for c in items if not c.get("site")]
+                    stats["skipped_site"] += before - len(items)
                 print(f"    +{len(items)}")
                 collected.extend(items)
                 stats["2gis"] += len(items)
-                stats["requests"] += 1
+                stats["requests"] += pages
                 time.sleep(random.uniform(float(delay[0]) * 0.5, float(delay[1]) * 0.5))
 
     if not collected:
-        print("[!] карты ничего не дали")
+        print("[!] карты ничего не дали (или все отфильтрованы по сайту)")
         return
 
     result, added = merge_save(collected)
@@ -266,11 +315,8 @@ def run(cfg: dict):
         except Exception:
             report = {}
 
-    report.setdefault("requests", 0)
     report["requests"] = int(report.get("requests", 0)) + stats["requests"]
-    report.setdefault("collected", 0)
     report["collected"] = int(report.get("collected", 0)) + len(collected)
-    report.setdefault("added", 0)
     report["added"] = int(report.get("added", 0)) + added
     report["total"] = len(result)
     report["hot"] = sum(1 for x in result if int(x.get("score") or 0) >= 80)
@@ -287,7 +333,8 @@ def run(cfg: dict):
     REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("\n===== КАРТЫ ИТОГ =====")
-    print(f"яндекс: {stats['yandex']}, 2гис: {stats['2gis']}, новых: {added}, всего: {len(result)}")
+    print(f"яндекс: {stats['yandex']}, 2гис: {stats['2gis']}, "
+          f"отсеяно по сайту: {stats['skipped_site']}, новых: {added}, всего: {len(result)}")
 
 
 def main():
