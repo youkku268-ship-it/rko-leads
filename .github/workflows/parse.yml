@@ -63,3 +63,5 @@ jobs:
         with:
           name: leads
           path: data/
+                - name: Собрать OpenStreetMap
+        run: python parser_osm.py --config queries.json
