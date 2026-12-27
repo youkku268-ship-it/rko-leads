@@ -104,7 +104,7 @@
     "Ниша": "american;italian",
     "Телефон": "+73432078880",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/roastbeef_steak_bar",
     "Карта": "https://www.openstreetmap.org/node/4359892978",
     "Демо": false,
     "Источник": "osm"
@@ -162,7 +162,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7702718605",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/p.l.bar"
   },
   {
     "Название": "Регистан",
@@ -250,7 +251,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9849908817",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/redis_cafe"
   },
   {
     "Название": "Капибара",
@@ -261,7 +263,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8946457117",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/capybara.coffee"
   },
   {
     "Название": "OH-TEA",
@@ -547,7 +550,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/12244251840",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/dongzi2023"
   },
   {
     "Название": "Sm Street Market",
@@ -1031,7 +1035,8 @@
     "VK": "https://vk.com/poehalihookah",
     "Карта": "https://www.openstreetmap.org/node/8065663369",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/poehalihookah"
   },
   {
     "Название": "Прага",
@@ -1405,7 +1410,8 @@
     "VK": "https://vk.com/holy_maid_cafe",
     "Карта": "https://www.openstreetmap.org/node/4761154540",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/holy_maid_cafe"
   },
   {
     "Название": "GrillBar",
@@ -1537,7 +1543,9 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/4818647112",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/+79126678889",
+    "WhatsApp": "https://wa.me/79126678889"
   },
   {
     "Название": "Чайхана Райхон",
@@ -1548,7 +1556,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/12187726545",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/cafe_halal"
   },
   {
     "Название": "KSF",
@@ -1711,6 +1720,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/alfavetekb",
+    "Карта": "https://www.openstreetmap.org/node/7580415380",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Альфа",
+    "Город": "Екатеринбург",
+    "Ниша": "pet_grooming",
+    "Телефон": "+79538295880",
+    "Сайт": "",
+    "VK": "https://vk.com/alfavetekb",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/7580415380",
     "Демо": false,
     "Источник": "osm"
@@ -2354,6 +2377,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "CCE",
+    "Город": "Екатеринбург",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73432061515",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839156211",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Daewoo",
     "Город": "Екатеринбург",
     "Ниша": "Автозапчасти",
@@ -2585,6 +2622,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Автодеталь96",
+    "Город": "Екатеринбург",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73432197707",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8370776400",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Автодрайв",
     "Город": "Екатеринбург",
     "Ниша": "Автозапчасти",
@@ -2723,6 +2774,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8752542290",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Автоопт",
+    "Город": "Екатеринбург",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73432891016",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8752542290",
     "Демо": false,
     "Источник": "osm"
@@ -3234,6 +3299,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Разбор у Славы",
+    "Город": "Екатеринбург",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+79126700926",
+    "Сайт": "",
+    "VK": "https://vk.com/razbor181",
+    "Telegram": "https://t.me/razboruslav",
+    "WhatsApp": "https://wa.me/79827034823",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/14507953130",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Римэкс",
     "Город": "Екатеринбург",
     "Ниша": "Автозапчасти",
@@ -3330,7 +3409,8 @@
     "VK": "https://vk.com/tvoi_zapchasti66",
     "Карта": "https://www.openstreetmap.org/node/7832351441",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/tvoi_zapchasti66"
   },
   {
     "Название": "ТехноШина",
@@ -3341,7 +3421,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8065737307",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/tehnoshina"
   },
   {
     "Название": "ТранСпри",
@@ -3443,6 +3524,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Шиномонтажная мастерская",
+    "Город": "Екатеринбург",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+79041654849",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8752542275",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Японский грузовик",
     "Город": "Екатеринбург",
     "Ниша": "Автозапчасти",
@@ -3461,6 +3556,20 @@
     "Сайт": "",
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/1263176996",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "AQUAGIZER",
+    "Город": "Екатеринбург",
+    "Ниша": "Автомойка",
+    "Телефон": "+79045463355",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/way/1061597082",
     "Демо": false,
     "Источник": "osm"
   },
@@ -3537,6 +3646,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8370776390",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Leo",
+    "Город": "Екатеринбург",
+    "Ниша": "Автомойка",
+    "Телефон": "+73432060440",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/leo_avtomoika",
     "Карта": "https://www.openstreetmap.org/node/8370776390",
     "Демо": false,
     "Источник": "osm"
@@ -3619,6 +3742,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "TUNNEL",
+    "Город": "Екатеринбург",
+    "Ниша": "Автомойка",
+    "Телефон": "+79221652555",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11871538039",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Temp",
     "Город": "Екатеринбург",
     "Ниша": "Автомойка",
@@ -3649,7 +3786,8 @@
     "VK": "https://vk.com/veteraudio",
     "Карта": "https://www.openstreetmap.org/node/7744318849",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/veterinstall"
   },
   {
     "Название": "WiFi",
@@ -3726,7 +3864,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7832425132",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/autopost_car_wash"
   },
   {
     "Название": "Автомойка",
@@ -3812,6 +3951,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/7744399412",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Автомойка+",
+    "Город": "Екатеринбург",
+    "Ниша": "Автомойка",
+    "Телефон": "+73439650007",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/7744399412",
     "Демо": false,
     "Источник": "osm"
@@ -3913,7 +4066,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7832351424",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/konveyer_brz"
   },
   {
     "Название": "Лукойл",
@@ -4254,7 +4408,8 @@
     "VK": "https://vk.com/detailing96",
     "Карта": "https://www.openstreetmap.org/node/7744318853",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/blesk_team_detail"
   },
   {
     "Название": "CarPlace",
@@ -4279,6 +4434,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "CarVagService",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+79844449696",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8639308021",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "City Car",
     "Город": "Екатеринбург",
     "Ниша": "Автосервис",
@@ -4298,7 +4467,8 @@
     "VK": "https://vk.com/detailbox",
     "Карта": "https://www.openstreetmap.org/node/7744396643",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/detailbox.ekb"
   },
   {
     "Название": "Fit",
@@ -4400,6 +4570,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "PSA_Ekb",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+79667337880",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/14027102041",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Pitlane",
     "Город": "Екатеринбург",
     "Ниша": "Автосервис",
@@ -4417,6 +4601,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8370776389",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Ppf Plus",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+79120411771",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/ppf_plus",
     "Карта": "https://www.openstreetmap.org/node/8370776389",
     "Демо": false,
     "Источник": "osm"
@@ -4483,6 +4681,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8154406228",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Wald",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+73432021522",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/waldtuningekb",
     "Карта": "https://www.openstreetmap.org/node/8154406228",
     "Демо": false,
     "Источник": "osm"
@@ -4617,7 +4829,8 @@
     "VK": "https://vk.com/club70926682",
     "Карта": "https://www.openstreetmap.org/node/8521166071",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/pokraska_auto_aramil"
   },
   {
     "Название": "Автодеталь",
@@ -4895,6 +5108,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Газон Next",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+78002011754",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8521166069",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "ГаражЪ4х4",
     "Город": "Екатеринбург",
     "Ниша": "Автосервис",
@@ -4989,6 +5216,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/7744329861",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Ивеко",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+73432197444",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/7744329861",
     "Демо": false,
     "Источник": "osm"
@@ -5225,6 +5466,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Простарт",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+79049850949",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11941832416",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Протектор",
     "Город": "Екатеринбург",
     "Ниша": "Автосервис",
@@ -5324,6 +5579,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "ТехЦентр \"Север",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+79122266610",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/4115708785",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Уктус Шиномонтажная мастерская",
     "Город": "Екатеринбург",
     "Ниша": "Автосервис",
@@ -5396,6 +5665,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8521166079",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Франс-ЕКБ",
+    "Город": "Екатеринбург",
+    "Ниша": "Автосервис",
+    "Телефон": "+73432716006",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8521166079",
     "Демо": false,
     "Источник": "osm"
@@ -7293,6 +7576,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Probeerka",
+    "Город": "Екатеринбург",
+    "Ниша": "Бар",
+    "Телефон": "+73433199219",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/13529553121",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Red Cooper",
     "Город": "Екатеринбург",
     "Ниша": "Бар",
@@ -7543,7 +7840,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/6373718785",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/gustoy_vysotsky"
   },
   {
     "Название": "Дом Печати",
@@ -7551,7 +7849,7 @@
     "Ниша": "Бар",
     "Телефон": "+73433825224",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/dom_pechati",
     "Карта": "https://www.openstreetmap.org/node/5205926335",
     "Демо": false,
     "Источник": "osm"
@@ -7653,7 +7951,8 @@
     "VK": "https://vk.com/melody_ekb",
     "Карта": "https://www.openstreetmap.org/node/6226766687",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/album_melody"
   },
   {
     "Название": "Молодость",
@@ -7673,6 +7972,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10976211638",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Мысли вслух",
+    "Город": "Екатеринбург",
+    "Ниша": "Бар",
+    "Телефон": "+73433838887",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10976211638",
     "Демо": false,
     "Источник": "osm"
@@ -7730,7 +8043,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9849886718",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/nevinnye_ludi"
   },
   {
     "Название": "Нельсон Совин",
@@ -7892,7 +8206,7 @@
     "Ниша": "Бар",
     "Телефон": "+73433451337",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/tyagaekb",
     "Карта": "https://www.openstreetmap.org/node/4452307489",
     "Демо": false,
     "Источник": "osm"
@@ -8250,6 +8564,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Зооспец",
+    "Город": "Екатеринбург",
+    "Ниша": "Ветклиника",
+    "Телефон": "+79321235503",
+    "Сайт": "",
+    "VK": "https://vk.com/zoospec_vet",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12763052403",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "МастерВет",
     "Город": "Екатеринбург",
     "Ниша": "Ветклиника",
@@ -8266,7 +8594,7 @@
     "Ниша": "Ветклиника",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/nash.doctor",
     "Карта": "https://www.openstreetmap.org/node/5166933573",
     "Демо": false,
     "Источник": "osm"
@@ -8476,6 +8804,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12512600273",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Зоотрейд",
+    "Город": "Екатеринбург",
+    "Ниша": "Зоотовары",
+    "Телефон": "+79506516864",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12512600273",
     "Демо": false,
     "Источник": "osm"
@@ -8888,6 +9230,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Melomed-Group",
+    "Город": "Екатеринбург",
+    "Ниша": "Компания",
+    "Телефон": "+79045470794",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8752542302",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "NEFF",
     "Город": "Екатеринбург",
     "Ниша": "Компания",
@@ -9103,6 +9459,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/id438727417",
+    "Карта": "https://www.openstreetmap.org/node/7760351687",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Ассоль",
+    "Город": "Екатеринбург",
+    "Ниша": "Компания",
+    "Телефон": "+73433721415",
+    "Сайт": "",
+    "VK": "https://vk.com/id438727417",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/assol_textiles",
     "Карта": "https://www.openstreetmap.org/node/7760351687",
     "Демо": false,
     "Источник": "osm"
@@ -9380,7 +9750,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7760317688",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/master_skladnev"
   },
   {
     "Название": "Комплект сервис",
@@ -9532,6 +9903,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8826942567",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "ООО «Надежда",
+    "Город": "Екатеринбург",
+    "Ниша": "Компания",
+    "Телефон": "+79221022765",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8826942567",
     "Демо": false,
     "Источник": "osm"
@@ -10219,6 +10604,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Уральская жилищная компания",
+    "Город": "Екатеринбург",
+    "Ниша": "Компания",
+    "Телефон": "+73432077709",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839206154",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Уральская палата недвижимости",
     "Город": "Екатеринбург",
     "Ниша": "Компания",
@@ -10381,7 +10780,8 @@
     "VK": "https://vk.com/idteatime66",
     "Карта": "https://www.openstreetmap.org/node/8237592871",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/lavkatabakai4aya"
   },
   {
     "Название": "Violet",
@@ -10851,7 +11251,7 @@
     "Ниша": "Копицентр",
     "Телефон": "+79505617285",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/ariadna_bor",
     "Карта": "https://www.openstreetmap.org/node/4632676093",
     "Демо": false,
     "Источник": "osm"
@@ -10931,7 +11331,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8065736387",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/21cups_ekb"
   },
   {
     "Название": "Admiral",
@@ -11096,7 +11497,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8887602518",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/espressoseason"
   },
   {
     "Название": "FacetoHaze",
@@ -11248,6 +11650,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8065706592",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Lorenza",
+    "Город": "Екатеринбург",
+    "Ниша": "Кофейня",
+    "Телефон": "+79122732349",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/lorenza.cafe",
     "Карта": "https://www.openstreetmap.org/node/8065706592",
     "Демо": false,
     "Источник": "osm"
@@ -11700,6 +12116,20 @@
     "Сайт": "",
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/1446941483",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Большая Медведица",
+    "Город": "Екатеринбург",
+    "Ниша": "Кофейня",
+    "Телефон": "+79826566884",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/5586897602",
     "Демо": false,
     "Источник": "osm"
   },
@@ -14047,6 +14477,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Шашлык от Вано",
+    "Город": "Екатеринбург",
+    "Ниша": "Кофейня",
+    "Телефон": "+79086391899",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/14273186601",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Шашлычный центр",
     "Город": "Екатеринбург",
     "Ниша": "Кофейня",
@@ -14220,7 +14664,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8887580217",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/tacomago"
   },
   {
     "Название": "Rational",
@@ -14465,6 +14910,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Пространство_80",
+    "Город": "Екатеринбург",
+    "Ниша": "Массаж",
+    "Телефон": "+73433821721",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10976211658",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Студия массажа",
     "Город": "Екатеринбург",
     "Ниша": "Массаж",
@@ -14482,6 +14941,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/reflexive_massage",
+    "Карта": "https://www.openstreetmap.org/node/7832351411",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Центр оздоровительного массажа Гульнары Лукашевой",
+    "Город": "Екатеринбург",
+    "Ниша": "Массаж",
+    "Телефон": "+73432906495",
+    "Сайт": "",
+    "VK": "https://vk.com/reflexive_massage",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/lukasheva.studio",
     "Карта": "https://www.openstreetmap.org/node/7832351411",
     "Демо": false,
     "Источник": "osm"
@@ -15389,6 +15862,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Богатырь",
+    "Город": "Екатеринбург",
+    "Ниша": "Обувь",
+    "Телефон": "+79043827154",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10804761996",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Ботус",
     "Город": "Екатеринбург",
     "Ниша": "Обувь",
@@ -16101,7 +16588,8 @@
     "VK": "https://vk.com/club195253510",
     "Карта": "https://www.openstreetmap.org/node/8521166073",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/easy_pae"
   },
   {
     "Название": "Edelica",
@@ -16717,7 +17205,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/6979443685",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/naydi.svoe"
   },
   {
     "Название": "NekИ",
@@ -18202,7 +18691,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/10767842400",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/marlen_magazin_ekb"
   },
   {
     "Название": "Мир Моды",
@@ -19057,7 +19547,7 @@
     "Ниша": "Одежда",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/cotillon66",
     "Карта": "https://www.openstreetmap.org/node/4393397856",
     "Демо": false,
     "Источник": "osm"
@@ -19206,6 +19696,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Bon Salon",
+    "Город": "Екатеринбург",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+79002012701",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/bon_salon_ekb",
+    "Карта": "https://www.openstreetmap.org/node/8154400411",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Borodach",
     "Город": "Екатеринбург",
     "Ниша": "Парикмахерская",
@@ -19269,7 +19773,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8237586493",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/salon_classic7.uralskiy"
   },
   {
     "Название": "Classic7",
@@ -19478,7 +19983,8 @@
     "VK": "https://vk.com/silver_moon_ekb",
     "Карта": "https://www.openstreetmap.org/node/7606020298",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/silvermoon_ekb"
   },
   {
     "Название": "Tony & Guy",
@@ -20226,7 +20732,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8065696567",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/krasapanya"
   },
   {
     "Название": "Красота Проф",
@@ -21106,7 +21613,8 @@
     "VK": "https://vk.com/public156048652",
     "Карта": "https://www.openstreetmap.org/node/8370776378",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/beauty_studio_m.andreeva_"
   },
   {
     "Название": "Студия прически",
@@ -21323,7 +21831,7 @@
     "Ниша": "Парикмахерская",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/sabbatumm",
     "Карта": "https://www.openstreetmap.org/node/11221865684",
     "Демо": false,
     "Источник": "osm"
@@ -21381,7 +21889,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/1836837529",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/salon_yula2020"
   },
   {
     "Название": "Яна",
@@ -22569,7 +23078,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9849834517",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/asado_butchery"
   },
   {
     "Название": "Балканский Гурман",
@@ -23636,7 +24146,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9903851173",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/buklya_vp"
   },
   {
     "Название": "Butter fly",
@@ -24076,7 +24587,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8062137585",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/prbeauty_studio"
   },
   {
     "Название": "Profi Planet",
@@ -24173,6 +24685,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11622200823",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Spletnici",
+    "Город": "Екатеринбург",
+    "Ниша": "Салон красоты",
+    "Телефон": "+79655316900",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11622200823",
     "Демо": false,
     "Источник": "osm"
@@ -25058,12 +25584,26 @@
     "Источник": "osm"
   },
   {
+    "Название": "Ногтёфф",
+    "Город": "Екатеринбург",
+    "Ниша": "Салон красоты",
+    "Телефон": "+73433281912",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10603596296",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "ПИОН",
     "Город": "Екатеринбург",
     "Ниша": "Салон красоты",
     "Телефон": "+73433636310",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/pionekb",
     "Карта": "https://www.openstreetmap.org/node/5898142485",
     "Демо": false,
     "Источник": "osm"
@@ -25553,6 +26093,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "SionService",
+    "Город": "Екатеринбург",
+    "Ниша": "Связь",
+    "Телефон": "+79025033177",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8370776364",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "T2",
     "Город": "Екатеринбург",
     "Ниша": "Связь",
@@ -25735,6 +26289,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11987619846",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Topwens",
+    "Город": "Екатеринбург",
+    "Ниша": "Спорттовары",
+    "Телефон": "+79025027337",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11987619846",
     "Демо": false,
     "Источник": "osm"
@@ -26455,6 +27023,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Исток",
+    "Город": "Екатеринбург",
+    "Ниша": "Стоматология",
+    "Телефон": "+79222045888",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839156214",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Классик Дент Детям",
     "Город": "Екатеринбург",
     "Ниша": "Стоматология",
@@ -26714,6 +27296,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8370776365",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Солист",
+    "Город": "Екатеринбург",
+    "Ниша": "Стоматология",
+    "Телефон": "+73433646444",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8370776365",
     "Демо": false,
     "Источник": "osm"
@@ -27088,6 +27684,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/club199764819",
+    "Карта": "https://www.openstreetmap.org/node/8521166081",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Стиралкин и Холодильникофф",
+    "Город": "Екатеринбург",
+    "Ниша": "Строительство",
+    "Телефон": "+73433824181",
+    "Сайт": "",
+    "VK": "https://vk.com/club199764819",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8521166081",
     "Демо": false,
     "Источник": "osm"
@@ -27541,7 +28151,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/3240896569",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/papacarlocoffee"
   },
   {
     "Название": "Перестройка",
@@ -28509,7 +29120,8 @@
     "VK": "https://vk.com/zhara_streetfood",
     "Карта": "https://www.openstreetmap.org/node/12647758708",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "WhatsApp": "https://wa.me/79068116741"
   },
   {
     "Название": "Жуй Буржуй",
@@ -28715,7 +29327,7 @@
     "Ниша": "Фастфуд",
     "Телефон": "+79126264777",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/club106388330",
     "Карта": "https://www.openstreetmap.org/node/6297535587",
     "Демо": false,
     "Источник": "osm"
@@ -28760,6 +29372,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/14252405502",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Патриот",
+    "Город": "Екатеринбург",
+    "Ниша": "Фастфуд",
+    "Телефон": "+79920111087",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/14252405502",
     "Демо": false,
     "Источник": "osm"
@@ -29521,7 +30147,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/14244725822",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/vfit_studio"
   },
   {
     "Название": "World Class",
@@ -30426,6 +31053,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Flower space",
+    "Город": "Екатеринбург",
+    "Ниша": "Цветы",
+    "Телефон": "+79617723037",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839206156",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Flower story",
     "Город": "Екатеринбург",
     "Ниша": "Цветы",
@@ -30696,6 +31337,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/way/762645670",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Игра в цветы",
+    "Город": "Екатеринбург",
+    "Ниша": "Цветы",
+    "Телефон": "+79220332251",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/way/762645670",
     "Демо": false,
     "Источник": "osm"
@@ -31105,7 +31760,8 @@
     "VK": "https://vk.com/flowerypatiovp",
     "Карта": "https://www.openstreetmap.org/node/7744399408",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/tsvetochnyy_dvorik_vp"
   },
   {
     "Название": "Цветочный бутик",
@@ -31369,7 +32025,8 @@
     "VK": "https://vk.com/shinhause",
     "Карта": "https://www.openstreetmap.org/node/7942465882",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/shinhaus"
   },
   {
     "Название": "ЕЭСК, Юго-западный РЭС",
@@ -31787,7 +32444,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7832351434",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/low.prog"
   },
   {
     "Название": "Адвокат",
@@ -31840,6 +32498,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11622200821",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Адвокаты Рыжков А.В., Чигвинцева Е.А",
+    "Город": "Екатеринбург",
+    "Ниша": "Юристы",
+    "Телефон": "+79221740224",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11622200821",
     "Демо": false,
     "Источник": "osm"
@@ -31955,6 +32627,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Нотариус Иовлева О.В.",
+    "Город": "Екатеринбург",
+    "Ниша": "Юристы",
+    "Телефон": "+73433714848",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/7760317687",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Нотариус Пославская",
     "Город": "Екатеринбург",
     "Ниша": "Юристы",
@@ -32005,6 +32691,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11622200805",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Центр права и оценки",
+    "Город": "Екатеринбург",
+    "Ниша": "Юристы",
+    "Телефон": "+73517775811",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11622200805",
     "Демо": false,
     "Источник": "osm"
@@ -32092,7 +32792,7 @@
     "Ниша": "burger;international;coffee_shop;grill",
     "Телефон": "+73452285289",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/rock_pub_nightwolf",
     "Карта": "https://www.openstreetmap.org/node/6779529586",
     "Демо": false,
     "Источник": "osm"
@@ -32282,7 +32982,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7954362519",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/vegan.withlove"
   },
   {
     "Название": "Атмосфера",
@@ -32601,7 +33302,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/13058606673",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/eda_pizza_di_antonio_bot"
   },
   {
     "Название": "МишЛен",
@@ -33071,7 +33773,7 @@
     "Ниша": "seafood;chicken;friture;japanese;burger;pasta;fish_and_chips;sushi;american;italian;coffee_shop",
     "Телефон": "+79225795766",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/clever_72",
     "Карта": "https://www.openstreetmap.org/node/7106763285",
     "Демо": false,
     "Источник": "osm"
@@ -33149,6 +33851,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10788245085",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Мяско",
+    "Город": "Тюмень",
+    "Ниша": "shish-kebab",
+    "Телефон": "+73452949495",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10788245085",
     "Демо": false,
     "Источник": "osm"
@@ -33237,6 +33953,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11116353446",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Car style",
+    "Город": "Тюмень",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73452586987",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11116353446",
     "Демо": false,
     "Источник": "osm"
@@ -33539,6 +34269,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Иномаркет",
+    "Город": "Тюмень",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73452607609",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10788245088",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "КАМАЗ",
     "Город": "Тюмень",
     "Ниша": "Автозапчасти",
@@ -33633,6 +34377,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8154393563",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Техноком",
+    "Город": "Тюмень",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73452680000",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8154393563",
     "Демо": false,
     "Источник": "osm"
@@ -34243,12 +35001,40 @@
     "Источник": "osm"
   },
   {
+    "Название": "888",
+    "Город": "Тюмень",
+    "Ниша": "Автосервис",
+    "Телефон": "+79091899929",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10203622951",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "AutoSharm",
     "Город": "Тюмень",
     "Ниша": "Автосервис",
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10976162394",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "AutoSharm",
+    "Город": "Тюмень",
+    "Ниша": "Автосервис",
+    "Телефон": "+79129907878",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10976162394",
     "Демо": false,
     "Источник": "osm"
@@ -34271,6 +35057,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10655478332",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Dl avto",
+    "Город": "Тюмень",
+    "Ниша": "Автосервис",
+    "Телефон": "+73452701702",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10655478332",
     "Демо": false,
     "Источник": "osm"
@@ -34326,6 +35126,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12539422144",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Hondavod",
+    "Город": "Тюмень",
+    "Ниша": "Автосервис",
+    "Телефон": "+79199508475",
+    "Сайт": "",
+    "VK": "https://vk.com/hondavod_72",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12539422144",
     "Демо": false,
     "Источник": "osm"
@@ -34667,6 +35481,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12600736716",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Делаем фары",
+    "Город": "Тюмень",
+    "Ниша": "Автосервис",
+    "Телефон": "+79326210600",
+    "Сайт": "",
+    "VK": "https://vk.com/delaemfary",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12600736716",
     "Демо": false,
     "Источник": "osm"
@@ -36487,6 +37315,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "АвтоЮнион",
+    "Город": "Тюмень",
+    "Ниша": "Компания",
+    "Телефон": "+73452381840",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10655480207",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Айртеч",
     "Город": "Тюмень",
     "Ниша": "Компания",
@@ -36757,6 +37599,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12395477932",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Служба эвакуации автомобилей 72",
+    "Город": "Тюмень",
+    "Ниша": "Компания",
+    "Телефон": "+73452707095",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12395477932",
     "Демо": false,
     "Источник": "osm"
@@ -37202,6 +38058,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "FotoArt",
+    "Город": "Тюмень",
+    "Ниша": "Копицентр",
+    "Телефон": "+79324781275",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12395477917",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Автомат печати \"Умный Лист.ОК",
     "Город": "Тюмень",
     "Ниша": "Копицентр",
@@ -37450,6 +38320,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10655478348",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Sdelka",
+    "Город": "Тюмень",
+    "Ниша": "Кофейня",
+    "Телефон": "+79195553677",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10655478348",
     "Демо": false,
     "Источник": "osm"
@@ -37994,6 +38878,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Ольга",
+    "Город": "Тюмень",
+    "Ниша": "Кофейня",
+    "Телефон": "+73452273741",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/kafe.olga",
+    "Карта": "https://www.openstreetmap.org/node/9452478208",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Пельменная",
     "Город": "Тюмень",
     "Ниша": "Кофейня",
@@ -38197,7 +39095,7 @@
     "Ниша": "Кофейня",
     "Телефон": "+73452585583",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/sytyi_papa_72",
     "Карта": "https://www.openstreetmap.org/node/14085368707",
     "Демо": false,
     "Источник": "osm"
@@ -38277,7 +39175,8 @@
     "VK": "https://vk.com/catcafe72",
     "Карта": "https://www.openstreetmap.org/node/13857099811",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Telegram": "https://t.me/catcafe72"
   },
   {
     "Название": "У Васильича",
@@ -38577,6 +39476,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Компания по изготовлению мебели",
+    "Город": "Тюмень",
+    "Ниша": "Мебель",
+    "Телефон": "+73452611900",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11925614108",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Мебель Group",
     "Город": "Тюмень",
     "Ниша": "Мебель",
@@ -38596,7 +39509,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9816472417",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/sotnikov.mebel"
   },
   {
     "Название": "Мебельград",
@@ -39765,6 +40679,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Bigudi",
+    "Город": "Тюмень",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+79044943535",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11622445441",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Boom barber",
     "Город": "Тюмень",
     "Ниша": "Парикмахерская",
@@ -39815,6 +40743,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10655478345",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Fox",
+    "Город": "Тюмень",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+73452588678",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10655478345",
     "Демо": false,
     "Источник": "osm"
@@ -40623,6 +41565,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Печём добро",
+    "Город": "Тюмень",
+    "Ниша": "Пекарня",
+    "Телефон": "+73452613338",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/748724553",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Подсолнухи",
     "Город": "Тюмень",
     "Ниша": "Пекарня",
@@ -40642,7 +41598,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7950963180",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/privetbagettmn"
   },
   {
     "Название": "Семейная",
@@ -41366,6 +42323,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10788238444",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Dinail",
+    "Город": "Тюмень",
+    "Ниша": "Салон красоты",
+    "Телефон": "+79123820402",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10788238444",
     "Демо": false,
     "Источник": "osm"
@@ -42207,6 +43178,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Секрет улыбки",
+    "Город": "Тюмень",
+    "Ниша": "Стоматология",
+    "Телефон": "+73452447086",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10655478382",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Сердце Сибири",
     "Город": "Тюмень",
     "Ниша": "Стоматология",
@@ -42224,6 +43209,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10788238474",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Сибирский центр имплантации",
+    "Город": "Тюмень",
+    "Ниша": "Стоматология",
+    "Телефон": "+73452980606",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10788238474",
     "Демо": false,
     "Источник": "osm"
@@ -42460,6 +43459,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Железный дровосек",
+    "Город": "Тюмень",
+    "Ниша": "Стройматериалы",
+    "Телефон": "+79088744664",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12112576814",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Интердизайн",
     "Город": "Тюмень",
     "Ниша": "Стройматериалы",
@@ -42510,6 +43523,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/14315496402",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Мастерок",
+    "Город": "Тюмень",
+    "Ниша": "Стройматериалы",
+    "Телефон": "+79129954237",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/14315496402",
     "Демо": false,
     "Источник": "osm"
@@ -43087,6 +44114,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Чк",
+    "Город": "Тюмень",
+    "Ниша": "Фастфуд",
+    "Телефон": "+73452699060",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10976251739",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Шаверма",
     "Город": "Тюмень",
     "Ниша": "Фастфуд",
@@ -43373,6 +44414,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Стройкреп-Т",
+    "Город": "Тюмень",
+    "Ниша": "Хозтовары",
+    "Телефон": "+73452500026",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12112576808",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Уют",
     "Город": "Тюмень",
     "Ниша": "Хозтовары",
@@ -43412,6 +44467,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12395477923",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Bouquet",
+    "Город": "Тюмень",
+    "Ниша": "Цветы",
+    "Телефон": "+73452600309",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12395477923",
     "Демо": false,
     "Источник": "osm"
@@ -43472,6 +44541,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Бархат",
+    "Город": "Тюмень",
+    "Ниша": "Цветы",
+    "Телефон": "+73452604454",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12395477921",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Венеция",
     "Город": "Тюмень",
     "Ниша": "Цветы",
@@ -43505,6 +44588,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Евро-плант",
+    "Город": "Тюмень",
+    "Ниша": "Цветы",
+    "Телефон": "+73452618310",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12395477914",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Планета цветов",
     "Город": "Тюмень",
     "Ниша": "Цветы",
@@ -43524,7 +44621,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7161099685",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/podryzka_nevestu72"
   },
   {
     "Название": "Тюмцвет",
@@ -43769,6 +44867,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Правовед",
+    "Город": "Тюмень",
+    "Ниша": "Юристы",
+    "Телефон": "+73452610130",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10655478342",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Свои люди",
     "Город": "Тюмень",
     "Ниша": "Юристы",
@@ -43797,6 +44909,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8521148444",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Уральская Правовая Компания",
+    "Город": "Тюмень",
+    "Ниша": "Юристы",
+    "Телефон": "+73452575778",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8521148444",
     "Демо": false,
     "Источник": "osm"
@@ -44550,6 +45676,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Premium sushi",
+    "Город": "Челябинск",
+    "Ниша": "sushi",
+    "Телефон": "+73517765005",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10697216756",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Дзёдо",
     "Город": "Челябинск",
     "Ниша": "sushi",
@@ -44668,7 +45808,8 @@
     "VK": "https://vk.com/diski_best174",
     "Карта": "https://www.openstreetmap.org/node/7942476580",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/174best"
   },
   {
     "Название": "Detroit auto",
@@ -44688,6 +45829,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11925621853",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "DopLab74",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73517762292",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11925621853",
     "Демо": false,
     "Источник": "osm"
@@ -44869,6 +46024,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Автономер 174",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+79000214888",
+    "Сайт": "",
+    "VK": "https://vk.com/avtonomer174rus",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8154393316",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Автотеатр",
     "Город": "Челябинск",
     "Ниша": "Автозапчасти",
@@ -44919,6 +46088,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/aspekt174",
+    "Карта": "https://www.openstreetmap.org/node/7744396654",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Аспект",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+79000204374",
+    "Сайт": "",
+    "VK": "https://vk.com/aspekt174",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/avtoservisaspekt74",
     "Карта": "https://www.openstreetmap.org/node/7744396654",
     "Демо": false,
     "Источник": "osm"
@@ -45045,6 +46228,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Ким-авто",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73512707078",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10926391281",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Комплектшин",
     "Город": "Челябинск",
     "Ниша": "Автозапчасти",
@@ -45100,12 +46297,40 @@
     "Источник": "osm"
   },
   {
+    "Название": "Мир Грузовых Запчастей",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73512233531",
+    "Сайт": "",
+    "VK": "https://vk.com/mgz174",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8237607343",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "ПроАвто",
     "Город": "Челябинск",
     "Ниша": "Автозапчасти",
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12430598459",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "ПроАвто",
+    "Город": "Челябинск",
+    "Ниша": "Автозапчасти",
+    "Телефон": "+73513590000",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12430598459",
     "Демо": false,
     "Источник": "osm"
@@ -45482,7 +46707,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/way/739484642",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/aquacity174"
   },
   {
     "Название": "Аквалина",
@@ -45864,7 +47090,7 @@
     "Ниша": "Автосервис",
     "Телефон": "+79227502929",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/jet_service_slavino",
     "Карта": "https://www.openstreetmap.org/node/10913816287",
     "Демо": false,
     "Источник": "osm"
@@ -45958,6 +47184,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Street light",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+79088249036",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12112530449",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Twins motors",
     "Город": "Челябинск",
     "Ниша": "Автосервис",
@@ -46019,6 +47259,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/avtoservis_autoparadis74",
+    "Карта": "https://www.openstreetmap.org/node/7832365442",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "АвтоПарадиз",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+73517769187",
+    "Сайт": "",
+    "VK": "https://vk.com/avtoservis_autoparadis74",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/avtoparadis74",
     "Карта": "https://www.openstreetmap.org/node/7832365442",
     "Демо": false,
     "Источник": "osm"
@@ -46156,6 +47410,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Волгин-Авто",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+73512232264",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10697233834",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Волжанин",
     "Город": "Челябинск",
     "Ниша": "Автосервис",
@@ -46184,6 +47452,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11782559037",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Геометрия колеса",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+79823601101",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11782559037",
     "Демо": false,
     "Источник": "osm"
@@ -46238,7 +47520,7 @@
     "Ниша": "Автосервис",
     "Телефон": "+73512232105",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/ek_motors",
     "Карта": "https://www.openstreetmap.org/node/4885301922",
     "Демо": false,
     "Источник": "osm"
@@ -46409,6 +47691,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Норма-Дизель",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+73512580101",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/norma_diesel_174",
+    "Карта": "https://www.openstreetmap.org/node/8635388619",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Оранжевый шиномонтаж",
     "Город": "Челябинск",
     "Ниша": "Автосервис",
@@ -46426,6 +47722,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8237607342",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Первый Грузовой Автосервис",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+79124058406",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8237607342",
     "Демо": false,
     "Источник": "osm"
@@ -46541,6 +47851,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "СТО Молния, Официальный дилер MAN, DAF, Schmitz",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+73512110005",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/5354394021",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "СТО Респект",
     "Город": "Челябинск",
     "Ниша": "Автосервис",
@@ -46646,6 +47970,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/7602428408",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Центр техосмотра",
+    "Город": "Челябинск",
+    "Ниша": "Автосервис",
+    "Телефон": "+73512300024",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/texocmotr774",
     "Карта": "https://www.openstreetmap.org/node/7602428408",
     "Демо": false,
     "Источник": "osm"
@@ -47487,6 +48825,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Dom",
+    "Город": "Челябинск",
+    "Ниша": "Бар",
+    "Телефон": "+73517763036",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10697216788",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Element",
     "Город": "Челябинск",
     "Ниша": "Бар",
@@ -47517,7 +48869,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9350286520",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/goodda_bar"
   },
   {
     "Название": "Greenery",
@@ -47569,7 +48922,7 @@
     "Ниша": "Бар",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/baklajan74u",
     "Карта": "https://www.openstreetmap.org/node/2663359708",
     "Демо": false,
     "Источник": "osm"
@@ -47740,6 +49093,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Прайвэт",
+    "Город": "Челябинск",
+    "Ниша": "Бухгалтерия",
+    "Телефон": "+73512631681",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11782559058",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Grand Vet",
     "Город": "Челябинск",
     "Ниша": "Ветклиника",
@@ -47800,7 +49167,7 @@
     "Ниша": "Ветклиника",
     "Телефон": "+79193352908",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/vetsemyachelyabinsk",
     "Карта": "https://www.openstreetmap.org/node/13204622295",
     "Демо": false,
     "Источник": "osm"
@@ -47814,7 +49181,9 @@
     "VK": "https://vk.com/vetspektr",
     "Карта": "https://www.openstreetmap.org/node/8525736364",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "WhatsApp": "https://wa.me/79068708799",
+    "Instagram": "https://instagram.com/vetspektr"
   },
   {
     "Название": "Ветеринарная Клиника на Вишневой горке",
@@ -47966,6 +49335,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/ymkaprovet",
+    "Карта": "https://www.openstreetmap.org/node/13534106723",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Умка Pro",
+    "Город": "Челябинск",
+    "Ниша": "Ветклиника",
+    "Телефон": "+79085802829",
+    "Сайт": "",
+    "VK": "https://vk.com/ymkaprovet",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/13534106723",
     "Демо": false,
     "Источник": "osm"
@@ -48257,6 +49640,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "2ГИС",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+78002003600",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12395482305",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "BGS group",
     "Город": "Челябинск",
     "Ниша": "Компания",
@@ -48296,6 +49693,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11782559052",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Clean inspector74",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+73512158558",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11782559052",
     "Демо": false,
     "Источник": "osm"
@@ -48342,7 +49753,8 @@
     "VK": "https://vk.com/sunland74",
     "Карта": "https://www.openstreetmap.org/node/8635388622",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/sunland74"
   },
   {
     "Название": "Transfer Chelyabinsk",
@@ -48373,6 +49785,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12112530435",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "VitaTherm",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+79026185201",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12112530435",
     "Демо": false,
     "Источник": "osm"
@@ -48433,6 +49859,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Автобизнес",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+73512009090",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11782559050",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Администрация",
     "Город": "Челябинск",
     "Ниша": "Компания",
@@ -48450,6 +49890,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10209176058",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Альнитак",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+79128955681",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10209176058",
     "Демо": false,
     "Источник": "osm"
@@ -48752,6 +50206,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Сервисный центр автокондиционеров",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+79514455887",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839210585",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Сибирское здоровье",
     "Город": "Челябинск",
     "Ниша": "Компания",
@@ -48791,6 +50259,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8839210553",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Томаг",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+73512171283",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8839210553",
     "Демо": false,
     "Источник": "osm"
@@ -48862,6 +50344,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Центр Лабораторных Испытаний и Экспертиз",
+    "Город": "Челябинск",
+    "Ниша": "Компания",
+    "Телефон": "+73517349444",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8370711733",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Центр ремонта бытовой техники",
     "Город": "Челябинск",
     "Ниша": "Компания",
@@ -48870,7 +50366,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8635388629",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/rbt_chel74"
   },
   {
     "Название": "Челябинская дистанция гражданских сооружений",
@@ -49230,7 +50727,7 @@
     "Ниша": "Копицентр",
     "Телефон": "+73517760740",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/2life_74",
     "Карта": "https://www.openstreetmap.org/node/7427336088",
     "Демо": false,
     "Источник": "osm"
@@ -49959,7 +51456,8 @@
     "VK": "https://vk.com/soft_paws74",
     "Карта": "https://www.openstreetmap.org/node/5014934024",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/softpaws174"
   },
   {
     "Название": "Кофе горы завтраки",
@@ -49981,7 +51479,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7437501404",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/coffeemoose_chel"
   },
   {
     "Название": "Кофе муз",
@@ -50243,6 +51742,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/2354757047",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Огонёк",
+    "Город": "Челябинск",
+    "Ниша": "Кофейня",
+    "Телефон": "+79090713421",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/2354757047",
     "Демо": false,
     "Источник": "osm"
@@ -50520,7 +52033,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/6853476487",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/skazka_174"
   },
   {
     "Название": "Солнечный",
@@ -50847,7 +52361,7 @@
     "Ниша": "Кофейня",
     "Телефон": "+79000707063",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/midehouse",
     "Карта": "https://www.openstreetmap.org/node/13956965891",
     "Демо": false,
     "Источник": "osm"
@@ -50930,6 +52444,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Мастер Переездов 74",
+    "Город": "Челябинск",
+    "Ниша": "Логистика",
+    "Телефон": "+73517768965",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/masterprofi74",
+    "Карта": "https://www.openstreetmap.org/node/8370711747",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Областной аптечный склад",
     "Город": "Челябинск",
     "Ниша": "Логистика",
@@ -50982,7 +52510,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/5714307321",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "WhatsApp": "https://wa.me/79193545436"
   },
   {
     "Название": "Июль",
@@ -50990,7 +52519,7 @@
     "Ниша": "Массаж",
     "Телефон": "+79925174192",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/club241404600",
     "Карта": "https://www.openstreetmap.org/node/14234240154",
     "Демо": false,
     "Источник": "osm"
@@ -51029,12 +52558,40 @@
     "Источник": "osm"
   },
   {
+    "Название": "Loft Полимер",
+    "Город": "Челябинск",
+    "Ниша": "Мебель",
+    "Телефон": "+79191200633",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8839210535",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "PARFE",
     "Город": "Челябинск",
     "Ниша": "Мебель",
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8752494825",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "PARFE",
+    "Город": "Челябинск",
+    "Ниша": "Мебель",
+    "Телефон": "+78002222239",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8752494825",
     "Демо": false,
     "Источник": "osm"
@@ -51068,6 +52625,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/7044286348",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Аква City",
+    "Город": "Челябинск",
+    "Ниша": "Мебель",
+    "Телефон": "+73517761352",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/7044286348",
     "Демо": false,
     "Источник": "osm"
@@ -51178,6 +52749,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8839176016",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Сеть салонов мебели",
+    "Город": "Челябинск",
+    "Ниша": "Мебель",
+    "Телефон": "+79043086817",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8839176016",
     "Демо": false,
     "Источник": "osm"
@@ -51994,7 +53579,8 @@
     "VK": "https://vk.com/club37839104",
     "Карта": "https://www.openstreetmap.org/node/8521145462",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/elizavetaelka.ankudinova"
   },
   {
     "Название": "Априори",
@@ -52058,6 +53644,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8839210556",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Вера",
+    "Город": "Челябинск",
+    "Ниша": "Одежда",
+    "Телефон": "+73512539841",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8839210556",
     "Демо": false,
     "Источник": "osm"
@@ -52192,7 +53792,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8370711731",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/ermak74ru"
   },
   {
     "Название": "Ермак",
@@ -52203,7 +53804,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8370711732",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/ermak74ru"
   },
   {
     "Название": "Женский каприз",
@@ -52343,7 +53945,7 @@
     "Ниша": "Одежда",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/club124817893",
     "Карта": "https://www.openstreetmap.org/node/6735118585",
     "Демо": false,
     "Источник": "osm"
@@ -52401,7 +54003,8 @@
     "VK": "https://vk.com/miss_chelyabinsk",
     "Карта": "https://www.openstreetmap.org/node/7631449095",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/sv.salon_miss"
   },
   {
     "Название": "Модница",
@@ -52822,6 +54425,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Alex barber",
+    "Город": "Челябинск",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+73517763627",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11782559027",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Barberhub",
     "Город": "Челябинск",
     "Ниша": "Парикмахерская",
@@ -52841,7 +54458,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/8521145463",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/bvd.beauty.74"
   },
   {
     "Название": "Bella Vita",
@@ -52894,6 +54512,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/8839210540",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Street_style_74",
+    "Город": "Челябинск",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+73517765592",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/8839210540",
     "Демо": false,
     "Источник": "osm"
@@ -53081,6 +54713,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12012057519",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Гармония",
+    "Город": "Челябинск",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+73517016545",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12012057519",
     "Демо": false,
     "Источник": "osm"
@@ -53416,6 +55062,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Мир волос",
+    "Город": "Челябинск",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+79026034021",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/8065663371",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Натали",
     "Город": "Челябинск",
     "Ниша": "Парикмахерская",
@@ -53520,7 +55180,7 @@
     "Ниша": "Парикмахерская",
     "Телефон": "+79080643048",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/prich.milykh",
     "Карта": "https://www.openstreetmap.org/node/7656192070",
     "Демо": false,
     "Источник": "osm"
@@ -53609,6 +55269,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/11259361811",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Стриж'ки",
+    "Город": "Челябинск",
+    "Ниша": "Парикмахерская",
+    "Телефон": "+79123259684",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/11259361811",
     "Демо": false,
     "Источник": "osm"
@@ -54007,7 +55681,8 @@
     "VK": "https://vk.com/familybakeryparkoviy",
     "Карта": "https://www.openstreetmap.org/node/7744329875",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/semeinaiapekarnia"
   },
   {
     "Название": "Славушки",
@@ -54148,6 +55823,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12430598456",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Cha cha",
+    "Город": "Челябинск",
+    "Ниша": "Ресторан",
+    "Телефон": "+73517760586",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12430598456",
     "Демо": false,
     "Источник": "osm"
@@ -54439,6 +56128,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Сагаан-Дали",
+    "Город": "Челябинск",
+    "Ниша": "Ресторан",
+    "Телефон": "+73512304846",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/sagaandali74",
+    "Карта": "https://www.openstreetmap.org/node/8521145453",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Слон",
     "Город": "Челябинск",
     "Ниша": "Ресторан",
@@ -54456,6 +56159,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/sushigeroy74",
+    "Карта": "https://www.openstreetmap.org/node/8370711745",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Суши герой",
+    "Город": "Челябинск",
+    "Ниша": "Ресторан",
+    "Телефон": "+73512448880",
+    "Сайт": "",
+    "VK": "https://vk.com/sushigeroy74",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/sushi.geroy74",
     "Карта": "https://www.openstreetmap.org/node/8370711745",
     "Демо": false,
     "Источник": "osm"
@@ -54491,7 +56208,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/7744396656",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/restougol"
   },
   {
     "Название": "Хамовники",
@@ -54670,6 +56388,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Chic nail",
+    "Город": "Челябинск",
+    "Ниша": "Салон красоты",
+    "Телефон": "+79085894002",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/11925621826",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Climb",
     "Город": "Челябинск",
     "Ниша": "Салон красоты",
@@ -54742,6 +56474,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/10926391285",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Kabinetkrasoty",
+    "Город": "Челябинск",
+    "Ниша": "Салон красоты",
+    "Телефон": "+79227432000",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/10926391285",
     "Демо": false,
     "Источник": "osm"
@@ -54967,6 +56713,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Блеск",
+    "Город": "Челябинск",
+    "Ниша": "Салон красоты",
+    "Телефон": "+73517929729",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/10697233823",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "Богема",
     "Город": "Челябинск",
     "Ниша": "Салон красоты",
@@ -55160,6 +56920,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "https://vk.com/nogotki_74",
+    "Карта": "https://www.openstreetmap.org/node/8370711734",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Ноготки",
+    "Город": "Челябинск",
+    "Ниша": "Салон красоты",
+    "Телефон": "+73512305300",
+    "Сайт": "",
+    "VK": "https://vk.com/nogotki_74",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "https://instagram.com/nogotki.74",
     "Карта": "https://www.openstreetmap.org/node/8370711734",
     "Демо": false,
     "Источник": "osm"
@@ -55390,7 +57164,7 @@
     "Ниша": "Связь",
     "Телефон": "",
     "Сайт": "",
-    "VK": "",
+    "VK": "https://vk.com/2life_74",
     "Карта": "https://www.openstreetmap.org/node/7427331798",
     "Демо": false,
     "Источник": "osm"
@@ -55627,6 +57401,20 @@
     "Источник": "osm"
   },
   {
+    "Название": "Smile&go",
+    "Город": "Челябинск",
+    "Ниша": "Стоматология",
+    "Телефон": "+78002224038",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
+    "Карта": "https://www.openstreetmap.org/node/12430598481",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
     "Название": "А-Стом",
     "Город": "Челябинск",
     "Ниша": "Стоматология",
@@ -55644,6 +57432,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/12430598443",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Авангард",
+    "Город": "Челябинск",
+    "Ниша": "Стоматология",
+    "Телефон": "+73512821010",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/12430598443",
     "Демо": false,
     "Источник": "osm"
@@ -55897,6 +57699,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/4408995393",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Натэлла",
+    "Город": "Челябинск",
+    "Ниша": "Стоматология",
+    "Телефон": "+73512323995",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/4408995393",
     "Демо": false,
     "Источник": "osm"
@@ -57153,7 +58969,8 @@
     "VK": "https://vk.com/japonbulion",
     "Карта": "https://www.openstreetmap.org/node/8521145451",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/japonbulyon"
   },
   {
     "Название": "Body Gym",
@@ -57879,7 +59696,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9911090966",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "Instagram": "https://instagram.com/brut_flowers"
   },
   {
     "Название": "Dariroza",
@@ -58196,6 +60014,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/4631802789",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Камелия",
+    "Город": "Челябинск",
+    "Ниша": "Цветы",
+    "Телефон": "+79127772977",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/4631802789",
     "Демо": false,
     "Источник": "osm"
@@ -58638,7 +60470,8 @@
     "VK": "",
     "Карта": "https://www.openstreetmap.org/node/9043445348",
     "Демо": false,
-    "Источник": "osm"
+    "Источник": "osm",
+    "WhatsApp": "https://wa.me/79193050777"
   },
   {
     "Название": "Линия тока",
@@ -58801,6 +60634,20 @@
     "Телефон": "",
     "Сайт": "",
     "VK": "",
+    "Карта": "https://www.openstreetmap.org/node/7760351692",
+    "Демо": false,
+    "Источник": "osm"
+  },
+  {
+    "Название": "Альтман, Маргулис и Партнеры",
+    "Город": "Челябинск",
+    "Ниша": "Юристы",
+    "Телефон": "+73517501352",
+    "Сайт": "",
+    "VK": "",
+    "Telegram": "",
+    "WhatsApp": "",
+    "Instagram": "",
     "Карта": "https://www.openstreetmap.org/node/7760351692",
     "Демо": false,
     "Источник": "osm"
