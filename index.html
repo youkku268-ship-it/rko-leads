@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Лиды — компании в вашем городе</title>
+<title>Поиск лидов</title>
 <style>
 :root{
   --bg:#050810; --panel:#0b1220; --panel2:#0f1a2c;
@@ -11,11 +11,9 @@
   --txt:#e8eefb; --muted:#8391a8;
   --accent:#3b82f6; --accent2:#60a5fa;
   --green:#34d399; --yellow:#fbbf24; --red:#f87171;
-  --vk:#4a76a8; --tg:#2aabee; --wa:#25d366; --inst:#e1306c;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-html{scroll-behavior:smooth}
 body{
   background:
     radial-gradient(900px 500px at 78% -10%, rgba(59,130,246,.20), transparent 60%),
@@ -24,238 +22,150 @@ body{
   color:var(--txt);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
-  animation:pageIn .45s cubic-bezier(.2,.7,.2,1) both;
 }
-@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .topbar{
-  height:68px; display:flex; align-items:center; gap:26px;
-  padding:0 32px; border-bottom:1px solid rgba(96,165,250,.14);
-  background:rgba(7,11,20,.85); backdrop-filter:blur(10px);
+  height:64px; display:flex; align-items:center; gap:22px;
+  padding:0 28px; border-bottom:1px solid rgba(96,165,250,.14);
+  background:rgba(7,11,20,.92);
   position:sticky; top:0; z-index:20;
-  transition:background .3s, box-shadow .3s;
 }
-.topbar.scrolled{background:rgba(7,11,20,.95);box-shadow:0 8px 30px rgba(2,6,20,.55)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.brand .dot{width:26px;height:26px;border-radius:50%;display:block;
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.brand .dot{width:22px;height:22px;border-radius:50%;
   background:conic-gradient(from 210deg, #2563eb, #60a5fa, #a855f7, #2563eb);
-  box-shadow:0 0 18px rgba(96,165,250,.7)}
-.brand em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px}
-.tabs{display:flex;gap:6px;margin-left:22px}
-.tabs a{padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--muted);
-  cursor:pointer;text-decoration:none;border:1px solid transparent;user-select:none;
-  transition:color .18s, background .18s, border-color .18s}
+  box-shadow:0 0 14px rgba(96,165,250,.7)}
+.brand em{font-style:normal;font-weight:500;color:var(--muted);font-size:12.5px}
+.tabs{display:flex;gap:4px;margin-left:14px}
+.tabs a{padding:7px 12px;border-radius:9px;font-size:13px;color:var(--muted);
+  cursor:pointer;user-select:none;border:1px solid transparent}
 .tabs a:hover{color:var(--txt);background:rgba(96,165,250,.08)}
 .tabs a.on{color:#dbeafe;border-color:rgba(96,165,250,.45);background:rgba(59,130,246,.14)}
 .top-actions{margin-left:auto;display:flex;gap:8px}
-button.ghost{padding:9px 14px;border-radius:10px;border:1px solid var(--line2);
-  background:rgba(15,26,44,.8);color:var(--txt);font-size:13px;cursor:pointer;
-  transition:border-color .2s, color .2s, transform .12s}
+button.ghost{padding:8px 13px;border-radius:9px;border:1px solid var(--line2);
+  background:rgba(15,26,44,.8);color:var(--txt);font-size:12.5px;cursor:pointer}
 button.ghost:hover{border-color:var(--accent);color:var(--accent2)}
-button.ghost:active{transform:translateY(1px)}
 
-.container{max-width:1300px;margin:0 auto;padding:26px 24px 80px}
+.container{max-width:1300px;margin:0 auto;padding:22px 22px 80px}
 
-.hero{position:relative;overflow:hidden;border-radius:24px;
-  border:1px solid rgba(96,165,250,.30);
+.hero{position:relative;overflow:hidden;border-radius:20px;
+  border:1px solid rgba(96,165,250,.28);
   background:linear-gradient(180deg, rgba(16,27,46,.96), rgba(8,14,27,.96));
-  box-shadow:0 0 0 1px rgba(59,130,246,.06), 0 30px 80px rgba(2,6,20,.7);
-  padding:42px 44px 34px}
-.hero-glow{position:absolute;inset:-1px;pointer-events:none;
-  background:radial-gradient(520px 260px at 78% 20%, rgba(59,130,246,.28), transparent 65%)}
-.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:800}
-.hero h1{margin:12px 0 26px;font-size:46px;line-height:1.04;font-weight:800;
-  letter-spacing:-.02em;max-width:520px;position:relative;z-index:2}
-.hero-search{display:flex;gap:10px;max-width:620px;position:relative;z-index:2}
-.hero-search input{flex:1;padding:16px 20px;font-size:15px;border-radius:13px;
-  border:1px solid var(--line2);background:rgba(5,10,20,.8);
-  color:var(--txt);outline:none;transition:border-color .2s, box-shadow .2s}
-.hero-search input::placeholder{color:#5d6c87}
-.hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-.primary{padding:16px 26px;border:0;border-radius:13px;cursor:pointer;
-  font-size:15px;font-weight:700;color:#fff;
-  background:linear-gradient(180deg,#4b8dfa,#2563eb);
-  box-shadow:0 8px 24px rgba(37,99,235,.35);
-  transition:filter .2s, transform .15s}
+  padding:32px 34px 26px;margin-bottom:14px}
+.eyebrow{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+.hero h1{margin:10px 0 20px;font-size:38px;line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:520px}
+.hero-search{display:flex;gap:8px;max-width:560px}
+.hero-search input{flex:1;padding:13px 16px;font-size:14px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(5,10,20,.8);color:var(--txt);outline:none}
+.hero-search input:focus{border-color:var(--accent)}
+.primary{padding:13px 22px;border:0;border-radius:11px;cursor:pointer;
+  font-size:14px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,#4b8dfa,#2563eb)}
 .primary:hover{filter:brightness(1.08)}
-.primary:active{transform:translateY(1px) scale(.995)}
-.check{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13.5px;
-  color:var(--muted);cursor:pointer;position:relative;z-index:2}
-.check input{width:16px;height:16px;accent-color:var(--accent)}
-.hero-foot{margin-top:14px;display:flex;align-items:center;gap:18px;font-size:12px;
-  color:#61708a;position:relative;z-index:2;flex-wrap:wrap}
-.hero-foot a{color:var(--accent2);text-decoration:none;
-  border-bottom:1px dashed rgba(96,165,250,.5);transition:color .2s}
-.hero-foot a:hover{border-bottom-style:solid;color:#93c5fd}
+.check{display:inline-flex;align-items:center;gap:8px;margin:12px 16px 0 0;font-size:13px;color:var(--muted);cursor:pointer}
+.check input{width:15px;height:15px;accent-color:var(--accent)}
+.hero-foot{margin-top:12px;font-size:12px;color:#61708a}
 
-.compass{position:absolute;right:84px;top:50%;width:200px;height:200px;margin-top:-100px;
-  border-radius:50%;border:1px solid rgba(96,165,250,.35);
-  background:radial-gradient(circle at 50% 50%, rgba(59,130,246,.22), rgba(10,18,32,.02) 70%);
-  box-shadow:inset 0 0 40px rgba(59,130,246,.18)}
-.compass:before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(96,165,250,.30)}
-.compass:after{content:"";position:absolute;inset:52px;border-radius:50%;border:1px solid rgba(96,165,250,.45)}
-.compass span{position:absolute;left:50%;top:50%;width:4px;height:96px;margin:-48px 0 0 -2px;
-  background:linear-gradient(180deg, #93c5fd 0%, #3b82f6 55%, transparent 100%);
-  border-radius:2px;transform-origin:50% 50%;
-  box-shadow:0 0 16px rgba(96,165,250,.6);animation:spin 36s linear infinite}
-@keyframes spin{from{transform:rotate(32deg)}to{transform:rotate(392deg)}}
-@media (max-width:1080px){ .compass{display:none} .hero h1{font-size:34px} }
-
-.source-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  border:1px solid var(--line);border-radius:18px;padding:14px 18px;
-  background:rgba(11,18,32,.7);margin-bottom:16px}
-.source-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:#5b6a85;font-weight:800}
-.source-switch{display:inline-flex;background:rgba(15,26,44,.85);border:1px solid var(--line);
-  border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
-.source-switch button{border:0;background:transparent;color:var(--muted);font-size:13px;
-  padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;
-  transition:background .18s,color .18s,transform .12s}
-.source-switch button:hover{color:var(--txt);background:rgba(96,165,250,.08)}
-.source-switch button:active{transform:scale(.97)}
-.source-switch button.on{background:linear-gradient(180deg,rgba(59,130,246,.32),rgba(37,99,235,.26));
-  color:#dbeafe;font-weight:600;box-shadow:0 2px 10px rgba(37,99,235,.25)}
-.source-switch button[data-src="2gis"].on{background:linear-gradient(180deg,rgba(52,211,153,.28),rgba(16,185,129,.22));
-  color:#d1fae5}
-.source-switch button[data-src="avito"].on{background:linear-gradient(180deg,rgba(251,191,36,.28),rgba(217,119,6,.22));
-  color:#fde68a}
-.source-switch button[data-src="osm"].on{background:linear-gradient(180deg,rgba(168,85,247,.30),rgba(126,34,206,.24));
-  color:#e9d5ff}
+.source-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+  background:rgba(11,18,32,.7);margin-bottom:12px}
+.source-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b6a85;font-weight:800}
+.source-switch{display:inline-flex;background:rgba(15,26,44,.85);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.source-switch button{border:0;background:transparent;color:var(--muted);font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.source-switch button.on{background:rgba(59,130,246,.22);color:#dbeafe;font-weight:600}
 .source-counts{margin-left:auto;font-size:12px;color:var(--muted)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.stat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;
-  background:linear-gradient(180deg, rgba(15,26,44,.75), rgba(10,18,32,.75));
-  transition:border-color .25s, transform .2s}
-.stat:hover{transform:translateY(-2px);border-color:var(--line2)}
-.stat b{display:block;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--muted)}
-.stat.hl{border-color:rgba(96,165,250,.45);
-  background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:linear-gradient(180deg, rgba(15,26,44,.75), rgba(10,18,32,.75))}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.hl{border-color:rgba(96,165,250,.45);background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(10,18,32,.75))}
 .stat.hl b{color:var(--accent2)}
 
-.report{font-size:12.5px;color:var(--muted);margin:2px 0 16px;
-  padding:10px 14px;border-radius:12px;border:1px dashed var(--line2);
-  background:rgba(10,18,32,.5)}
+.report{font-size:12px;color:var(--muted);margin:0 0 12px;padding:8px 12px;border-radius:10px;
+  border:1px dashed var(--line2);background:rgba(10,18,32,.5)}
 .report b{color:var(--txt)}
-.report .bad{color:var(--red)}
 
-.filters{border:1px solid var(--line);border-radius:18px;padding:18px 20px;
-  background:rgba(11,18,32,.7);margin-bottom:18px}
-.filter-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.filters{border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:rgba(11,18,32,.7);margin-bottom:14px}
+.filter-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
 .filter-row:last-child{margin-bottom:0;align-items:center;flex-wrap:wrap}
-.lbl{width:64px;flex:0 0 64px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:#5b6a85;font-weight:800;padding-top:7px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);
-  background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;
-  transition:border-color .18s, color .18s, background .18s, transform .12s}
+.lbl{width:64px;flex:0 0 64px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b6a85;font-weight:800;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);font-size:12px;cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--line2);color:var(--txt)}
-.chip:active{transform:scale(.95)}
-.chip.on{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);
-  color:#bfdbfe;font-weight:600}
-#q{flex:1;min-width:220px;padding:10px 14px;border-radius:10px;
-  border:1px solid var(--line);background:rgba(5,10,20,.7);
-  color:var(--txt);font-size:13px;outline:none;transition:border-color .2s, box-shadow .2s}
-#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(15,26,44,.9);color:var(--txt);font-size:13px;outline:none;
-  transition:border-color .2s}
-select:focus{border-color:var(--accent)}
+.chip.on{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.55);color:#bfdbfe;font-weight:600}
+#q{flex:1;min-width:200px;padding:9px 12px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(5,10,20,.7);color:var(--txt);font-size:13px;outline:none}
+#q:focus{border-color:var(--accent)}
+select{padding:9px 11px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(15,26,44,.9);color:var(--txt);font-size:12.5px;outline:none}
 .count{margin-left:auto;font-size:12px;color:var(--muted)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:18px;padding:18px;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;
   background:linear-gradient(180deg, rgba(16,27,46,.9), rgba(9,16,29,.95));
-  display:flex;flex-direction:column;gap:10px;
-  transition:border-color .2s, transform .2s, box-shadow .2s;
-  animation:cardIn .4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.card:hover{border-color:rgba(96,165,250,.45);transform:translateY(-2px);
-  box-shadow:0 18px 50px rgba(2,6,20,.45)}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
-  padding:8px 11px;border-radius:11px;background:rgba(59,130,246,.10);
-  border:1px solid rgba(96,165,250,.25);color:#cfe0ff;max-width:75%;
+  display:flex;flex-direction:column;gap:9px;
+  content-visibility:auto;contain-intrinsic-size:340px}
+.card:hover{border-color:rgba(96,165,250,.45)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  padding:6px 10px;border-radius:10px;background:rgba(59,130,246,.10);
+  border:1px solid rgba(96,165,250,.25);color:#cfe0ff;max-width:72%;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#60a5fa,#2563eb);color:#0b1220;font-size:11px}
-.src{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-.card h3{margin:0;font-size:18px;line-height:1.25;font-weight:750}
-.meta{font-size:12.5px;color:var(--muted)}
-.phone{font-size:15px;font-weight:650;letter-spacing:.01em}
-.phone.empty{font-size:12.5px;color:#5b6a85;font-weight:400}
-.score-row{display:flex;align-items:center;gap:10px}
-.bar{flex:1;height:6px;border-radius:99px;background:#182339;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--green);
-  transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.src{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+.card h3{margin:0;font-size:17px;line-height:1.25;font-weight:750}
+.meta{font-size:12px;color:var(--muted)}
+.phone{font-size:14.5px;font-weight:650}
+.phone.empty{font-size:12px;color:#5b6a85;font-weight:400}
+.score-row{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:5px;border-radius:99px;background:#182339;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
 .bar.mid i{background:var(--yellow)}
 .bar.low i{background:var(--red)}
-.score-row b{font-size:12.5px;font-weight:800;color:var(--green)}
-.bar.mid + b{color:var(--yellow)}
-.why{margin:0;font-size:11.5px;line-height:1.5;color:#62718a;min-height:32px}
-.badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);
-  color:var(--muted)}
+.score-row b{font-size:12px;font-weight:800;color:var(--green)}
+.why{margin:0;font-size:11px;line-height:1.45;color:#62718a}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .badge.hot{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.10)}
 .badge.nosite{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
 .badge.has{color:#bbf7d0;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions a{flex:1;min-width:110px;text-align:center;padding:10px 12px;border-radius:11px;
-  border:1px solid var(--line2);color:var(--txt);font-size:12.5px;text-decoration:none;
-  background:rgba(15,26,44,.7);
-  transition:border-color .2s, color .2s, background .2s, transform .12s}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions a{flex:1;min-width:105px;text-align:center;padding:9px 10px;border-radius:10px;
+  border:1px solid var(--line2);color:var(--txt);font-size:12px;text-decoration:none;
+  background:rgba(15,26,44,.7)}
 .actions a:hover{border-color:var(--accent);color:var(--accent2)}
-.actions a:active{transform:translateY(1px)}
-.actions a.map{border-color:rgba(96,165,250,.55);color:#bfdbfe;
-  background:rgba(59,130,246,.14);font-weight:600}
-.actions a.map.gis{border-color:rgba(52,211,153,.55);color:#d1fae5;
-  background:rgba(16,185,129,.14)}
-.actions a.map.osm{border-color:rgba(168,85,247,.55);color:#e9d5ff;
-  background:rgba(168,85,247,.14)}
-
-/* соцсети */
-.socials{display:flex;gap:6px;flex-wrap:wrap}
-.socials a{
-  flex:1;min-width:74px;text-align:center;padding:8px 10px;border-radius:10px;
-  font-size:12px;font-weight:600;text-decoration:none;border:1px solid transparent;
-  transition:filter .2s, transform .12s;
-}
-.socials a:hover{filter:brightness(1.15)}
-.socials a:active{transform:translateY(1px)}
+.actions a.map{border-color:rgba(96,165,250,.55);color:#bfdbfe;background:rgba(59,130,246,.14);font-weight:600}
+.socials{display:flex;gap:5px;flex-wrap:wrap}
+.socials a{flex:1;min-width:68px;text-align:center;padding:7px 8px;border-radius:9px;font-size:11.5px;font-weight:600;text-decoration:none;border:1px solid transparent}
 .socials a.vk{color:#cfe0ff;background:rgba(74,118,168,.25);border-color:rgba(74,118,168,.6)}
 .socials a.tg{color:#cfeaff;background:rgba(42,171,238,.22);border-color:rgba(42,171,238,.55)}
 .socials a.wa{color:#c9f7d8;background:rgba(37,211,102,.20);border-color:rgba(37,211,102,.55)}
 .socials a.inst{color:#ffd0e2;background:rgba(225,48,108,.20);border-color:rgba(225,48,108,.55)}
-
 .card select{margin-top:auto}
 .card.wrote{border-color:rgba(251,191,36,.35)}
 .card.replied{border-color:rgba(52,211,153,.35)}
 .card.refused{opacity:.55}
 
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  html{scroll-behavior:auto}
-}
+.more-wrap{display:flex;justify-content:center;margin-top:18px}
+
 @media (max-width:900px){
-  .topbar{padding:0 16px;gap:12px}
-  .tabs{display:none}
-  .container{padding:16px 14px 60px}
+  .topbar{padding:0 14px;gap:10px}.tabs{display:none}
+  .container{padding:14px 12px 60px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:28px 20px}
-  .hero h1{font-size:30px}
-  .filter-row{flex-direction:column;gap:8px}
-  .lbl{width:auto;padding-top:0}
+  .hero{padding:22px 16px}.hero h1{font-size:28px}
+  .filter-row{flex-direction:column;gap:6px}.lbl{width:auto;padding-top:0}
   .source-counts{margin-left:0;width:100%}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar" id="topbar">
-  <div class="brand"><span class="dot"></span> Лид-поиск <em>· карты</em></div>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> Поиск лидов <em>· Яндекс.Карты</em></div>
   <nav class="tabs" id="tabs">
-    <a data-sec="all" class="on">Лиды</a>
+    <a data-sec="all" class="on">Все лиды</a>
     <a data-sec="new">Новые</a>
     <a data-sec="wrote">Написал</a>
     <a data-sec="replied">Ответили</a>
@@ -268,36 +178,28 @@ select:focus{border-color:var(--accent)}
 </header>
 
 <main class="container">
-
   <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="eyebrow">Поиск компаний · OpenStreetMap · 2ГИС</div>
+    <div class="eyebrow">Поиск компаний · Яндекс.Карты</div>
     <h1>Клиенты в вашем городе</h1>
     <div class="hero-search">
       <input id="hero-city" placeholder="Город, например Екатеринбург">
       <button id="hero-go" class="primary">Найти</button>
     </div>
-    <label class="check">
-      <input type="checkbox" id="only-nosite" checked> Только компании без сайта
-    </label>
-    <label class="check">
-      <input type="checkbox" id="only-contacts"> Только с контактами (телефон / VK / Telegram / WhatsApp)
-    </label>
-    <div class="hero-foot">
-      <span>Данные: <b>data/leads.json</b></span>
-      <a id="map-search" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Искать на карте ↗</a>
+    <div>
+      <label class="check"><input type="checkbox" id="only-nosite"> Только компании без сайта</label>
+      <label class="check"><input type="checkbox" id="only-contacts"> Только с контактами</label>
     </div>
-    <div class="compass"><span></span></div>
+    <div class="hero-foot">Данные: <b>data/leads.json</b></div>
   </section>
 
   <div class="source-bar">
     <span class="source-label">Источник</span>
     <div class="source-switch" id="source-switch">
       <button data-src="all" class="on">Все</button>
-      <button data-src="osm">OpenStreetMap</button>
+      <button data-src="yandex">Яндекс.Карты</button>
       <button data-src="2gis">2ГИС</button>
-      <button data-src="yandex">Яндекс</button>
       <button data-src="avito">Авито</button>
+      <button data-src="osm">OpenStreetMap</button>
     </div>
     <span class="source-counts" id="source-counts"></span>
   </div>
@@ -326,7 +228,6 @@ select:focus{border-color:var(--accent)}
         <option value="score">Горячие выше</option>
         <option value="contacts">С контактами выше</option>
         <option value="name">По названию</option>
-        <option value="new">Сначала новые</option>
       </select>
       <select id="status-filter">
         <option value="all">Все статусы</option>
@@ -340,224 +241,177 @@ select:focus{border-color:var(--accent)}
   </section>
 
   <section class="grid" id="grid"></section>
+  <div class="more-wrap"><button id="btn-more" class="ghost" style="display:none">Показать ещё</button></div>
 </main>
 
 <script>
-const MOCK = [
-  {id:"demo-1", name:"Студия красоты Марины Андреевой", city:"Екатеринбург",
-   address:"Московская улица", phone:"+7 343 206-52-00", niche:"Красота и здоровье",
-   source:"osm", site:"", url:"", vk:"", tg:"", wa:"", inst:"", score:80, why:["сайта нет","телефон есть","адрес есть"]},
-  {id:"demo-2", name:"Bon Salon", city:"Екатеринбург", address:"улица Горького",
-   phone:"+7 900 201-27-01", niche:"Красота и здоровье", source:"2gis", site:"",
-   url:"", vk:"https://vk.com/bon_salon", tg:"", wa:"", inst:"", score:80, why:["сайта нет","телефон есть"]},
-  {id:"demo-3", name:"Абрис", city:"Екатеринбург", address:"Складской проезд",
-   phone:"+7 962 341-67-77", niche:"Автосервис", source:"osm", site:"",
-   url:"", vk:"", tg:"", wa:"", inst:"", score:70, why:["сайта нет","телефон есть"]},
-  {id:"demo-4", name:"Кофе 18+", city:"Екатеринбург", address:"улица Крауля",
-   phone:"+7 343 231-57-17", niche:"Общепит", source:"2gis", site:"",
-   url:"", vk:"", tg:"https://t.me/coffee18", wa:"", inst:"", score:70, why:["сайта нет","телефон есть"]},
-  {id:"demo-5", name:"ПотолкиПро", city:"Москва", address:"улица Складочная, 12",
-   phone:"+7 495 120-44-90", niche:"Натяжные потолки", source:"avito",
-   site:"potolki-pro.ru", url:"", vk:"", tg:"", wa:"", inst:"", score:52, why:["телефон есть"]}
-];
+const PAGE_SIZE = 60;
 
-const LS_STATUS = "rko_status_v6";
-let statuses = {};
-try { statuses = JSON.parse(localStorage.getItem(LS_STATUS) || "{}"); } catch(e) { statuses = {}; }
-
-let DATA = MOCK;
+let DATA = [];
 let REPORT = null;
+const LS_STATUS = "rko_status_v7";
+let statuses = {};
+try { statuses = JSON.parse(localStorage.getItem(LS_STATUS) || "{}"); } catch(e){ statuses = {}; }
+
 let state = {
   sec:"all", city:"Все", niche:"Все", source:"all",
-  sort:"score", statusFilter:"all", q:"", onlyNoSite:true, onlyContacts:false
+  sort:"score", statusFilter:"all", q:"",
+  onlyNoSite:false, onlyContacts:false, limit:PAGE_SIZE
 };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st = id => statuses[id] || "new";
-function saveStatus(id, val){
-  if (!val || val === "new") delete statuses[id];
-  else statuses[id] = val;
+function saveStatus(id,val){
+  if(!val || val==="new") delete statuses[id]; else statuses[id]=val;
   try { localStorage.setItem(LS_STATUS, JSON.stringify(statuses)); } catch(e){}
 }
+const digits = s => String(s||"").replace(/\D/g,"");
 
-let softTimer = null;
-function softUpdate(applyFn){
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches){ applyFn(); return; }
-  const regions = [
-    document.getElementById("grid"),
-    document.querySelector(".filters"),
-    document.querySelector(".stats")
-  ].filter(Boolean);
-  regions.forEach(r => {
-    r.style.transition = "opacity .14s cubic-bezier(.2,.7,.2,1), transform .14s cubic-bezier(.2,.7,.2,1)";
-    r.style.opacity = ".35";
-    r.style.transform = "translateY(5px)";
-  });
-  clearTimeout(softTimer);
-  softTimer = setTimeout(() => {
-    applyFn();
-    requestAnimationFrame(() => {
-      regions.forEach(r => { r.style.opacity = "1"; r.style.transform = "none"; });
-    });
-  }, 150);
+/* --- соцсети: только валидные ссылки --- */
+function safeVk(u){
+  const s = String(u||"").trim();
+  const m = s.match(/^https?:\/\/(?:m\.)?vk\.(?:com|ru)\/([A-Za-z0-9_.]{2,50})\/?$/i);
+  return m ? "https://vk.com/" + m[1] : "";
 }
-
-function animateNum(el, to){
-  const from = Number(el.dataset.val ?? 0);
-  el.dataset.val = to;
-  if (from === to){ el.textContent = to; return; }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = to; return; }
-  const t0 = performance.now(), dur = 420;
-  (function tick(t){
-    const p = Math.min(1, (t - t0) / dur);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(from + (to - from) * e);
-    if (p < 1) requestAnimationFrame(tick);
-  })(t0);
+function safeTg(u){
+  const s = String(u||"").trim();
+  const m = s.match(/^https?:\/\/(?:t\.me|telegram\.me)\/([A-Za-z0-9_]{3,40})\/?$/i);
+  return m ? "https://t.me/" + m[1] : "";
 }
+function safeInst(u){
+  const s = String(u||"").trim();
+  const m = s.match(/^https?:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9_.]{2,40})\/?$/i);
+  return m ? "https://instagram.com/" + m[1] : "";
+}
+function waFromPhone(phone){
+  let d = digits(phone);
+  if(d.length===11 && d[0]==="8") d = "7"+d.slice(1);
+  if(d.length===10) d = "7"+d;
+  return (d.length===11 && d[0]==="7") ? "https://wa.me/"+d : "";
+}
+function safeWa(u, phone){
+  const s = String(u||"").trim();
+  const m = s.match(/^https?:\/\/(?:wa\.me)\/(7\d{10})\/?$/i);
+  if(m) return "https://wa.me/"+m[1];
+  return waFromPhone(phone);
+}
+function hasContacts(c){
+  return !!(c.phone || safeVk(c.vk) || safeTg(c.tg) || safeInst(c.inst) || waFromPhone(c.phone));
+}
+function contactsCount(c){
+  return (c.phone?1:0)+(safeVk(c.vk)?1:0)+(safeTg(c.tg)?1:0)+(waFromPhone(c.phone)?1:0)+(safeInst(c.inst)?1:0);
+}
+const srcLabel = s => ({yandex:"Яндекс.Карты","2gis":"2ГИС",avito:"Авито",osm:"OSM"}[s] || s || "—");
 
 function normScore(c){
-  if (typeof c.score === "number" && c.score > 0) return Math.round(c.score);
   let s = 40;
-  if (!c.site) s += 22;
-  if (c.phone) s += 18;
-  if (c.address) s += 8;
-  if (c.url) s += 4;
-  if (c.vk || c.tg || c.inst) s += 6;
+  if(!c.site) s += 22;
+  if(c.phone) s += 18;
+  if(c.address) s += 8;
+  if(c.url) s += 4;
+  if(safeVk(c.vk)||safeTg(c.tg)||safeInst(c.inst)) s += 6;
   return Math.min(100, s);
 }
 function whyText(c){
-  if (Array.isArray(c.why) && c.why.length) return "Почему: " + c.why.join(", ");
-  const p = [];
-  if (!c.site) p.push("сайта нет");
-  if (c.phone) p.push("телефон есть");
-  if (c.vk || c.tg || c.wa || c.inst) p.push("соцсети есть");
-  if (c.address) p.push("адрес есть");
-  if (c.url) p.push("ссылка на карту");
+  const p=[];
+  if(!c.site) p.push("сайта нет");
+  if(c.phone) p.push("телефон есть");
+  if(safeVk(c.vk)||safeTg(c.tg)||safeInst(c.inst)) p.push("соцсети есть");
+  if(c.address) p.push("адрес есть");
+  if(c.url) p.push("ссылка на карту");
   return "Почему: " + (p.join(", ") || "мало данных");
 }
-const srcLabel = s => ({osm:"OSM", yandex:"Яндекс", "2gis":"2ГИС", avito:"Авито"}[s] || s || "—");
-
-function waLink(c){
-  if (c.wa) return c.wa;
-  let d = String(c.phone || "").replace(/\D/g, "");
-  if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
-  if (d.length === 10) d = "7" + d;
-  return d.length === 11 ? "https://wa.me/" + d : "";
-}
-function hasContacts(c){
-  return !!(c.phone || c.vk || c.tg || c.inst || waLink(c));
-}
-function contactsCount(c){
-  return (c.phone ? 1 : 0) + (c.vk ? 1 : 0) + (c.tg ? 1 : 0) + (waLink(c) ? 1 : 0) + (c.inst ? 1 : 0);
-}
 function mapLink(c){
-  const u = (c.url || "").trim();
-  if (/^https?:\/\//i.test(u)) return u;
-  const q = [c.name, c.city].filter(Boolean).join(" ");
-  if (c.source === "2gis") return "https://2gis.ru/search/" + encodeURIComponent(q);
-  if (c.source === "avito") return "https://www.avito.ru/all?q=" + encodeURIComponent(q);
-  if (c.source === "osm") return "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q);
-  return "https://yandex.ru/maps/?text=" + encodeURIComponent(q);
+  const u=(c.url||"").trim();
+  if(/^https?:\/\//i.test(u)) return u;
+  const q=[c.name,c.city].filter(Boolean).join(" ");
+  if(c.source==="2gis") return "https://2gis.ru/search/"+encodeURIComponent(q);
+  if(c.source==="avito") return "https://www.avito.ru/all?q="+encodeURIComponent(q);
+  if(c.source==="osm") return "https://www.openstreetmap.org/search?query="+encodeURIComponent(q);
+  return "https://yandex.ru/maps/?text="+encodeURIComponent(q);
 }
 
-const uniq = arr => [...new Set(arr)].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ru"));
-const cities = () => uniq(DATA.map(x => x.city || "—"));
-const niches = () => uniq(DATA.map(x => x.niche || "—"));
-
-function chip(label, val, cur, cb){
-  const b = document.createElement("button");
-  b.className = "chip" + (val === cur ? " on" : "");
-  b.textContent = label;
-  b.onclick = () => cb(val);
+/* --- топ-чипы --- */
+function topValues(field, n){
+  const map = new Map();
+  DATA.forEach(c => { const v = c[field] || "—"; map.set(v, (map.get(v)||0)+1); });
+  return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([v,count])=>({v,count}));
+}
+function chip(label,val,cur,cb){
+  const b=document.createElement("button");
+  b.className="chip"+(val===cur?" on":"");
+  b.textContent=label; b.onclick=()=>cb(val);
   return b;
 }
-
 function renderFilters(){
-  const cityBox = $("#f-city"); cityBox.innerHTML = "";
-  cityBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.city,
-    v => softUpdate(() => { state.city = v; render(); })));
-  cities().forEach(c => cityBox.appendChild(
-    chip(`${c} (${DATA.filter(x=>x.city===c).length})`, c, state.city,
-      v => softUpdate(() => { state.city = v; render(); }))
-  ));
+  const cityBox=$("#f-city"); cityBox.innerHTML="";
+  const cities = topValues("city", 14);
+  const total=DATA.length;
+  cityBox.appendChild(chip(`Все (${total})`,"Все",state.city,v=>{state.city=v; render(true);}));
+  if(state.city!=="Все" && !cities.some(x=>x.v===state.city)){
+    cityBox.appendChild(chip(state.city,state.city,state.city,v=>{state.city=v; render(true);}));
+  }
+  cities.forEach(x=>cityBox.appendChild(chip(`${x.v} (${x.count})`,x.v,state.city,v=>{state.city=v; render(true);})));
 
-  const nBox = $("#f-niche"); nBox.innerHTML = "";
-  nBox.appendChild(chip(`Все (${DATA.length})`, "Все", state.niche,
-    v => softUpdate(() => { state.niche = v; render(); })));
-  niches().forEach(n => nBox.appendChild(
-    chip(`${n} (${DATA.filter(x=>x.niche===n).length})`, n, state.niche,
-      v => softUpdate(() => { state.niche = v; render(); }))
-  ));
-
-  const heroCity = $("#hero-city");
-  if (heroCity && state.city !== "Все" && heroCity.value.trim() !== state.city) heroCity.value = state.city;
+  const nBox=$("#f-niche"); nBox.innerHTML="";
+  const niches=topValues("niche", 18);
+  nBox.appendChild(chip(`Все (${total})`,"Все",state.niche,v=>{state.niche=v; render(true);}));
+  if(state.niche!=="Все" && !niches.some(x=>x.v===state.niche)){
+    nBox.appendChild(chip(state.niche,state.niche,state.niche,v=>{state.niche=v; render(true);}));
+  }
+  niches.forEach(x=>nBox.appendChild(chip(`${x.v} (${x.count})`,x.v,state.niche,v=>{state.niche=v; render(true);})));
 }
 
 function filtered(){
-  let arr = DATA.slice();
-  if (state.onlyNoSite) arr = arr.filter(c => !c.site);
-  if (state.onlyContacts) arr = arr.filter(hasContacts);
-  if (state.source !== "all") arr = arr.filter(c => (c.source || "") === state.source);
-  if (state.city !== "Все") arr = arr.filter(c => c.city === state.city);
-  if (state.niche !== "Все") arr = arr.filter(c => c.niche === state.niche);
-  if (state.statusFilter !== "all") arr = arr.filter(c => st(c.id) === state.statusFilter);
-  if (state.sec !== "all") arr = arr.filter(c => st(c.id) === state.sec);
-  if (state.q){
-    const q = state.q.toLowerCase();
-    arr = arr.filter(c =>
-      [c.name, c.phone, c.address, c.city, c.niche, c.description, c.vk, c.tg, c.inst]
-        .join(" ").toLowerCase().includes(q)
-    );
+  let arr=DATA.slice();
+  if(state.onlyNoSite) arr=arr.filter(c=>!c.site);
+  if(state.onlyContacts) arr=arr.filter(hasContacts);
+  if(state.source!=="all") arr=arr.filter(c=>(c.source||"")===state.source);
+  if(state.city!=="Все") arr=arr.filter(c=>c.city===state.city);
+  if(state.niche!=="Все") arr=arr.filter(c=>c.niche===state.niche);
+  if(state.statusFilter!=="all") arr=arr.filter(c=>st(c.id)===state.statusFilter);
+  if(state.sec!=="all") arr=arr.filter(c=>st(c.id)===state.sec);
+  if(state.q){
+    const q=state.q.toLowerCase();
+    arr=arr.filter(c=>[c.name,c.phone,c.address,c.city,c.niche].join(" ").toLowerCase().includes(q));
   }
-  if (state.sort === "score") arr.sort((a,b) => normScore(b) - normScore(a));
-  else if (state.sort === "contacts") arr.sort((a,b) => contactsCount(b) - contactsCount(a));
-  else if (state.sort === "name") arr.sort((a,b) => String(a.name||"").localeCompare(String(b.name||""), "ru"));
-  else if (state.sort === "new") arr.sort((a,b) => String(b.posted||"").localeCompare(String(a.posted||"")));
+  if(state.sort==="score") arr.sort((a,b)=>normScore(b)-normScore(a));
+  else if(state.sort==="contacts") arr.sort((a,b)=>contactsCount(b)-contactsCount(a));
+  else if(state.sort==="name") arr.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"ru"));
   return arr;
 }
 
-function socialsHtml(c){
-  const items = [];
-  if (c.vk) items.push(`<a class="vk" href="${esc(c.vk)}" target="_blank" rel="noopener">VK</a>`);
-  if (c.tg) items.push(`<a class="tg" href="${esc(c.tg)}" target="_blank" rel="noopener">Telegram</a>`);
-  const wa = waLink(c);
-  if (wa) items.push(`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
-  if (c.inst) items.push(`<a class="inst" href="${esc(c.inst)}" target="_blank" rel="noopener">Instagram</a>`);
-  return items.length ? `<div class="socials">${items.join("")}</div>` : "";
-}
-
 function card(c, i){
-  const s = normScore(c);
-  const status = st(c.id);
-  const barCls = s >= 80 ? "" : (s >= 60 ? "mid" : "low");
-  const el = document.createElement("article");
-  el.className = "card " + status;
-  el.style.animationDelay = (Math.min(i, 12) * 26) + "ms";
+  const s=normScore(c), status=st(c.id);
+  const barCls = s>=80?"":(s>=60?"mid":"low");
+  const el=document.createElement("article");
+  el.className="card "+status;
+  if(i<12) el.style.animation = "none";
 
-  const link = mapLink(c);
-  const isGis = c.source === "2gis";
-  const isOsm = c.source === "osm";
-  const label = c.source === "avito" ? "Открыть на Авито ↗"
-              : isGis ? "Открыть в 2ГИС ↗"
-              : "Открыть на карте ↗";
+  const link=mapLink(c);
+  const isGis=c.source==="2gis", isOsm=c.source==="osm";
+  const label = c.source==="avito" ? "Открыть на Авито ↗"
+              : isGis ? "Открыть в 2ГИС ↗" : "Открыть на карте ↗";
 
-  const phoneHtml = c.phone
-    ? `<div class="phone">${esc(c.phone)}</div>`
-    : `<div class="phone empty">телефон не указан</div>`;
+  const phoneHtml = c.phone ? `<div class="phone">${esc(c.phone)}</div>`
+                            : `<div class="phone empty">телефон не указан</div>`;
 
-  const contactBadge = (c.vk || c.tg || c.inst || c.wa)
-    ? `<span class="badge has">контакты есть</span>`
-    : "";
+  const vk=safeVk(c.vk), tg=safeTg(c.tg), inst=safeInst(c.inst), wa=safeWa(c.wa,c.phone);
+  const socials=[];
+  if(vk) socials.push(`<a class="vk" href="${esc(vk)}" target="_blank" rel="noopener">VK</a>`);
+  if(tg) socials.push(`<a class="tg" href="${esc(tg)}" target="_blank" rel="noopener">Telegram</a>`);
+  if(wa) socials.push(`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
+  if(inst) socials.push(`<a class="inst" href="${esc(inst)}" target="_blank" rel="noopener">Instagram</a>`);
+  const socialsHtml = socials.length ? `<div class="socials">${socials.join("")}</div>` : "";
 
   el.innerHTML = `
     <div class="card-top">
-      <span class="cat"><i>✦</i>${esc(c.niche || "Без ниши")}</span>
+      <span class="cat">✦ ${esc(c.niche||"Без ниши")}</span>
       <span class="src">${esc(srcLabel(c.source))}</span>
     </div>
     <h3>${esc(c.name)}</h3>
-    <div class="meta">${esc(c.city || "")}${c.address ? " · " + esc(c.address) : ""}</div>
+    <div class="meta">${esc(c.city||"")}${c.address?" · "+esc(c.address):""}</div>
     ${phoneHtml}
     <div class="score-row">
       <div class="bar ${barCls}"><i style="width:${s}%"></i></div>
@@ -565,15 +419,15 @@ function card(c, i){
     </div>
     <p class="why">${esc(whyText(c))}</p>
     <div class="badges">
-      ${s >= 80 ? `<span class="badge hot">🔥 Горячий лид</span>` : (s >= 65 ? `<span class="badge">✦ Перспективный</span>` : "")}
-      ${c.site ? `<span class="badge">сайт: ${esc(c.site)}</span>` : `<span class="badge nosite">Сайт не указан</span>`}
-      ${contactBadge}
+      ${s>=80?`<span class="badge hot">🔥 Горячий лид</span>`:""}
+      ${c.site?`<span class="badge">сайт: ${esc(c.site)}</span>`:`<span class="badge nosite">Сайт не указан</span>`}
+      ${socials.length?`<span class="badge has">контакты есть</span>`:""}
     </div>
-    ${socialsHtml(c)}
+    ${socialsHtml}
     <div class="actions">
-      <a class="map ${isGis ? "gis" : (isOsm ? "osm" : "")}" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>
-      ${c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g,""))}">Позвонить</a>` : ""}
-      ${c.site ? `<a href="${c.site.startsWith("http") ? esc(c.site) : "https://" + esc(c.site)}" target="_blank" rel="noopener">Сайт</a>` : ""}
+      <a class="map" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>
+      ${c.phone?`<a href="tel:${esc(digits(c.phone).replace(/^8/,"+7").replace(/^7/,"+7"))}">Позвонить</a>`:""}
+      ${c.site?`<a href="${c.site.startsWith("http")?esc(c.site):"https://"+esc(c.site)}" target="_blank" rel="noopener">Сайт</a>`:""}
     </div>
     <select data-id="${esc(c.id)}">
       <option value="new">Новый</option>
@@ -582,189 +436,149 @@ function card(c, i){
       <option value="refused">Отказ</option>
     </select>`;
 
-  const sel = el.querySelector("select");
-  sel.value = status;
-  sel.onchange = () => { saveStatus(c.id, sel.value); softUpdate(() => render()); };
+  const sel=el.querySelector("select");
+  sel.value=status;
+  sel.onchange=()=>{
+    saveStatus(c.id, sel.value);
+    el.className="card "+st(c.id);
+    renderStats();
+    if(state.statusFilter!=="all" || state.sec!=="all") render(false);
+  };
   return el;
 }
 
 function renderStats(){
-  const cnt = v => DATA.filter(c => st(c.id) === v).length;
-  animateNum($("#s-all"), DATA.length);
-  animateNum($("#s-new"), cnt("new"));
-  animateNum($("#s-wrote"), cnt("wrote"));
-  animateNum($("#s-replied"), cnt("replied"));
+  const cnt=v=>DATA.filter(c=>st(c.id)===v).length;
+  $("#s-all").textContent=DATA.length;
+  $("#s-new").textContent=cnt("new");
+  $("#s-wrote").textContent=cnt("wrote");
+  $("#s-replied").textContent=cnt("replied");
 }
-
 function renderSourceCounts(){
-  const by = s => DATA.filter(c => (c.source || "") === s).length;
-  $("#source-counts").textContent =
-    `OSM: ${by("osm")} · 2ГИС: ${by("2gis")} · Яндекс: ${by("yandex")} · Авито: ${by("avito")}`;
+  const by=s=>DATA.filter(c=>(c.source||"")===s).length;
+  $("#source-counts").textContent=`Яндекс: ${by("yandex")} · 2ГИС: ${by("2gis")} · Авито: ${by("avito")} · OSM: ${by("osm")}`;
 }
-
 function renderReport(){
-  const box = $("#report");
-  if (!REPORT){
-    box.innerHTML = "Показаны демо-данные. Запусти парсер, чтобы появились реальные лиды.";
-    return;
-  }
+  const box=$("#report");
+  if(!REPORT){ box.textContent="Показаны данные из leads.json"; return; }
   const dt = REPORT.generated_at ? REPORT.generated_at.replace("T"," ").replace("+00:00"," UTC") : "—";
-  const bits = [
-    `Обновлено: <b>${esc(dt)}</b>`,
-    `в базе: <b>${REPORT.total ?? DATA.length}</b>`
-  ];
-  if (REPORT.with_phone != null) bits.push(`с телефоном: <b>${REPORT.with_phone}</b>`);
-  if (REPORT.with_social != null) bits.push(`с соцсетями: <b>${REPORT.with_social}</b>`);
-  if (REPORT.osm != null) bits.push(`OSM: <b>${REPORT.osm}</b>`);
-  if (REPORT["2gis"] != null) bits.push(`2ГИС: <b>${REPORT["2gis"]}</b>`);
-  box.innerHTML = bits.join(" · ");
+  const bits=[`Обновлено: <b>${esc(dt)}</b>`, `в базе: <b>${REPORT.total ?? DATA.length}</b>`];
+  if(REPORT.with_phone!=null) bits.push(`с телефоном: <b>${REPORT.with_phone}</b>`);
+  if(REPORT.with_social!=null) bits.push(`с соцсетями: <b>${REPORT.with_social}</b>`);
+  if(REPORT.yandex!=null) bits.push(`Яндекс: <b>${REPORT.yandex}</b>`);
+  box.innerHTML=bits.join(" · ");
 }
 
-function render(){
-  renderStats();
-  renderFilters();
-  renderSourceCounts();
-  renderReport();
-  const arr = filtered();
-  $("#count").textContent = `Найдено ${arr.length} из ${DATA.length}`;
-
-  const grid = $("#grid");
-  grid.innerHTML = "";
-  if (!arr.length){
-    grid.innerHTML = `<div style="color:#8391a8;font-size:14px">Ничего не найдено — смени фильтры или источник.</div>`;
+function render(reset){
+  if(reset) state.limit=PAGE_SIZE;
+  renderStats(); renderFilters(); renderSourceCounts(); renderReport();
+  const arr=filtered();
+  $("#count").textContent=`Найдено ${arr.length} из ${DATA.length}`;
+  const grid=$("#grid");
+  grid.innerHTML="";
+  if(!arr.length){
+    grid.innerHTML=`<div style="color:#8391a8;font-size:13px">Ничего не найдено — смени фильтры.</div>`;
+    $("#btn-more").style.display="none";
     return;
   }
-  arr.forEach((c, i) => grid.appendChild(card(c, i)));
+  const frag=document.createDocumentFragment();
+  arr.slice(0,state.limit).forEach((c,i)=>frag.appendChild(card(c,i)));
+  grid.appendChild(frag);
+
+  const more=$("#btn-more");
+  const left=arr.length-state.limit;
+  if(left>0){
+    more.style.display="";
+    more.textContent=`Показать ещё ${Math.min(PAGE_SIZE,left)} (осталось ${left})`;
+  } else more.style.display="none";
 }
 
-document.querySelectorAll("#source-switch button").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll("#source-switch button").forEach(x => x.classList.remove("on"));
+$("#btn-more").onclick=()=>{ state.limit+=PAGE_SIZE; render(false); };
+$("#btn-refresh").onclick=()=>loadData();
+
+document.querySelectorAll("#source-switch button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#source-switch button").forEach(x=>x.classList.remove("on"));
     b.classList.add("on");
-    softUpdate(() => { state.source = b.dataset.src; render(); });
-    updateMapSearch();
+    state.source=b.dataset.src; render(true);
   };
 });
-
-document.querySelectorAll("#tabs a").forEach(a => {
-  a.onclick = () => {
-    document.querySelectorAll("#tabs a").forEach(x => x.classList.remove("on"));
+document.querySelectorAll("#tabs a").forEach(a=>{
+  a.onclick=()=>{
+    document.querySelectorAll("#tabs a").forEach(x=>x.classList.remove("on"));
     a.classList.add("on");
-    softUpdate(() => { state.sec = a.dataset.sec; render(); });
+    state.sec=a.dataset.sec; render(true);
   };
 });
 
-let qTimer = null;
-$("#q").oninput = e => {
-  state.q = e.target.value.trim();
+let qTimer=null;
+$("#q").oninput=e=>{
+  state.q=e.target.value.trim();
   clearTimeout(qTimer);
-  qTimer = setTimeout(() => render(), 120);
+  qTimer=setTimeout(()=>render(true), 250);
 };
-$("#sort").onchange = e => softUpdate(() => { state.sort = e.target.value; render(); });
-$("#status-filter").onchange = e => softUpdate(() => { state.statusFilter = e.target.value; render(); });
-$("#only-nosite").onchange = e => softUpdate(() => { state.onlyNoSite = e.target.checked; render(); });
-$("#only-contacts").onchange = e => softUpdate(() => { state.onlyContacts = e.target.checked; render(); });
+$("#sort").onchange=e=>{ state.sort=e.target.value; render(true); };
+$("#status-filter").onchange=e=>{ state.statusFilter=e.target.value; render(true); };
+$("#only-nosite").onchange=e=>{ state.onlyNoSite=e.target.checked; render(true); };
+$("#only-contacts").onchange=e=>{ state.onlyContacts=e.target.checked; render(true); };
 
-$("#hero-go").onclick = () => {
-  const v = $("#hero-city").value.trim();
-  softUpdate(() => {
-    state.city = v || "Все";
-    state.niche = "Все";
-    render();
-  });
-  updateMapSearch();
+$("#hero-go").onclick=()=>{
+  const v=$("#hero-city").value.trim();
+  state.city=v||"Все"; state.niche="Все"; render(true);
 };
-$("#hero-city").onkeydown = e => { if (e.key === "Enter") $("#hero-go").click(); };
-$("#hero-city").oninput = updateMapSearch;
+$("#hero-city").onkeydown=e=>{ if(e.key==="Enter") $("#hero-go").click(); };
 
-function updateMapSearch(){
-  const city = ($("#hero-city").value || "").trim();
-  const parts = [];
-  if (city) parts.push(city);
-  if (state.niche !== "Все") parts.push(state.niche);
-  const q = parts.join(" ").trim();
-  const a = $("#map-search");
-  if (state.source === "2gis") a.href = q ? "https://2gis.ru/search/" + encodeURIComponent(q) : "https://2gis.ru/";
-  else if (state.source === "avito") a.href = q ? "https://www.avito.ru/all?q=" + encodeURIComponent(q) : "https://www.avito.ru/";
-  else if (state.source === "osm") a.href = q ? "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q) : "https://www.openstreetmap.org/";
-  else a.href = q ? "https://yandex.ru/maps/?text=" + encodeURIComponent(q) : "https://yandex.ru/maps/";
-}
-
-$("#btn-refresh").onclick = () => loadData();
-$("#btn-csv").onclick = () => {
-  const head = ["id","name","phone","city","niche","source","vk","tg","wa","inst","site","url","score","status"];
-  const rows = filtered().map(c => head.map(h => {
-    let v = "";
-    if (h === "status") v = st(c.id);
-    else if (h === "score") v = normScore(c);
-    else if (h === "wa") v = waLink(c);
-    else v = c[h] ?? "";
+$("#btn-csv").onclick=()=>{
+  const head=["id","name","phone","city","niche","source","vk","tg","wa","inst","site","url","score","status"];
+  const rows=filtered().map(c=>head.map(h=>{
+    let v="";
+    if(h==="status") v=st(c.id);
+    else if(h==="score") v=normScore(c);
+    else if(h==="wa") v=safeWa(c.wa,c.phone);
+    else if(h==="vk") v=safeVk(c.vk);
+    else if(h==="tg") v=safeTg(c.tg);
+    else if(h==="inst") v=safeInst(c.inst);
+    else v=c[h]??"";
     return `"${String(v).replace(/"/g,'""')}"`;
   }).join(";"));
-  const csv = [head.join(";")].concat(rows).join("\n");
-  const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "rko-leads.csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  const csv=[head.join(";")].concat(rows).join("\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="rko-leads.csv"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
 
 async function loadReport(){
-  try {
-    const r = await fetch("data/report.json?ts=" + Date.now());
-    REPORT = r.ok ? await r.json() : null;
-  } catch(e){ REPORT = null; }
+  try{ const r=await fetch("data/report.json?ts="+Date.now()); REPORT=r.ok?await r.json():null; }
+  catch(e){ REPORT=null; }
 }
-
 async function loadData(){
-  try {
-    const r = await fetch("data/leads.json?ts=" + Date.now());
-    if (r.ok){
-      const j = await r.json();
-      if (Array.isArray(j) && j.length){
-        DATA = j.map((x, i) => ({
-          id: "lead-" + i,
-          name: x["Название"] || "",
-          city: x["Город"] || "",
-          address: x["_адрес"] || "",
-          phone: x["Телефон"] || "",
-          niche: x["Ниша"] || "Без ниши",
-          source: (x["Источник"] || "osm").toLowerCase(),
-          site: (x["Сайт"] || "").replace(/^https?:\/\//, ""),
-          url: x["Карта"] || "",
-          vk: x["VK"] || "",
-          tg: x["Telegram"] || "",
-          wa: x["WhatsApp"] || "",
-          inst: x["Instagram"] || "",
-          score: 0,
-          why: []
+  try{
+    const r=await fetch("data/leads.json?ts="+Date.now());
+    if(r.ok){
+      const j=await r.json();
+      if(Array.isArray(j)){
+        DATA=j.map((x,i)=>({
+          id:"lead-"+i,
+          name:x["Название"]||"",
+          city:x["Город"]||"",
+          address:x["_адрес"]||"",
+          phone:x["Телефон"]||"",
+          niche:x["Ниша"]||"Без ниши",
+          source:(x["Источник"]||"yandex").toLowerCase(),
+          site:(x["Сайт"]||"").replace(/^https?:\/\//,""),
+          url:x["Карта"]||"",
+          vk:x["VK"]||"",
+          tg:x["Telegram"]||"",
+          wa:x["WhatsApp"]||"",
+          inst:x["Instagram"]||""
         }));
-        await loadReport();
-        softUpdate(() => render());
-        updateMapSearch();
-        return;
       }
     }
-  } catch(e){ console.warn("leads.json нет", e); }
-
-  try {
-    const r = await fetch("data/companies.json?ts=" + Date.now());
-    if (r.ok){
-      const j = await r.json();
-      if (Array.isArray(j) && j.length) DATA = j;
-    }
-  } catch(e){ console.warn("companies.json нет", e); }
-
+  }catch(e){ console.warn("leads.json нет", e); }
   await loadReport();
-  softUpdate(() => render());
-  updateMapSearch();
+  render(true);
 }
-
-const topbar = document.getElementById("topbar");
-window.addEventListener("scroll", () => {
-  topbar.classList.toggle("scrolled", window.scrollY > 8);
-}, {passive:true});
 
 loadData();
 </script>
