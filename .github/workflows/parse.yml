@@ -15,7 +15,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Яндекс.Карты
+      - name: Яндекс.Карты     
+      - name: Соцсети (VK / Telegram)
+        run: python parser_socials.py --config queries.json
+
         env:
           YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
         run: python parser_yandex.py --config queries.json
