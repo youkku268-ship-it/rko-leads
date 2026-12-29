@@ -8,20 +8,19 @@ permissions:
 jobs:
   parse:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Яндекс.Карты     
-      - name: Соцсети (VK / Telegram)
-        run: python parser_socials.py --config queries.json
-
+      - name: Яндекс.Карты
         env:
           YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
         run: python parser_yandex.py --config queries.json
+      - name: Соцсети (VK / Telegram)
+        run: python parser_socials.py --config queries.json
       - name: Отчёт
         run: cat data/report.json || true
       - name: Сохранить
@@ -30,5 +29,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -A data/
           git diff --cached --quiet && exit 0
-          git commit -m "auto: leads"
+          git commit -m "auto: leads + socials"
           git push
