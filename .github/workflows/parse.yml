@@ -8,17 +8,17 @@ permissions:
 jobs:
   parse:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Собрать лиды
+      - name: Яндекс.Карты
         env:
-          TWO_GIS_KEY: ${{ secrets.TWO_GIS_KEY }}
-        run: python parser_leads.py --config queries.json
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+        run: python parser_yandex.py --config queries.json
       - name: Отчёт
         run: cat data/report.json || true
       - name: Сохранить
